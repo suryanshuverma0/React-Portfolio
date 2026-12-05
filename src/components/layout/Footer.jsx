@@ -155,7 +155,10 @@ function Footer() {
 
         <div className="relative flex flex-col sm:flex-row items-center justify-between gap-4 border-t border-border py-6">
           <p className="text-muted text-center sm:text-left">
-            © {year} {footerName} · {footerRole}
+            © {year} {footerName} · {footerRole} ·{" "}
+            <Link to="/privacy" className="hover:text-primary transition-colors">
+              Privacy
+            </Link>
           </p>
 
           <button

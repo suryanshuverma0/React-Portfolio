@@ -41,6 +41,7 @@ const main = async () => {
 
   add("/", { changefreq: "weekly", priority: "1.0" });
   add("/blog", { changefreq: "weekly", priority: "0.8" });
+  add("/privacy", { changefreq: "yearly", priority: "0.2" });
 
   // Bundled projects — read slugs straight from the source file.
   try {
