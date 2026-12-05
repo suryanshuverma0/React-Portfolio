@@ -61,6 +61,7 @@ import {
   ResumeBuilder,
   ResearchAdmin,
   ProductsAdmin,
+  AdsAdmin,
 } from "./admin/adminPages";
 import LifeGate from "./admin/life/LifeGate";
 
@@ -347,6 +348,7 @@ function App() {
                 <Route path="audit" element={<AuditLog />} />
                 <Route path="system" element={<SystemHealth />} />
                 <Route path="settings" element={<Settings />} />
+                <Route path="ads" element={<AdsAdmin />} />
                 <Route path="appearance" element={<Appearance />} />
                 <Route path="sections" element={<Appearance key="sections" initialTab="layout" />} />
                 <Route path="devices" element={<Devices />} />

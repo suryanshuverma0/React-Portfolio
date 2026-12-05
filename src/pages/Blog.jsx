@@ -7,6 +7,7 @@ import Footer from "../components/layout/Footer";
 import Container from "../components/ui/Container";
 import SEO from "../components/common/SEO";
 import SkeletonCard from "../components/common/SkeletonCard";
+import AdSlot from "../components/ads/AdSlot";
 
 import { getPublicPosts, getBlogTags } from "../services/public.blog.service";
 
@@ -199,6 +200,8 @@ function Blog() {
             ))}
           </div>
         )}
+
+        {!loading && posts.length > 0 && <AdSlot placement="blogList" />}
 
         {/* PAGINATION */}
         {pagination && pagination.totalPages > 1 && (
