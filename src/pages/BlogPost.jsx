@@ -9,6 +9,7 @@ import { SITE_URL, absoluteUrl } from "../lib/site";
 import MarkdownRenderer from "../components/blog/MarkdownRenderer";
 import CommentSection from "../components/blog/CommentSection";
 import NotFound from "./NotFound";
+import AdSlot from "../components/ads/AdSlot";
 
 import { getPublicPostBySlug } from "../services/public.blog.service";
 import { getPublicProfile } from "../services/public.profile.service";
@@ -165,6 +166,8 @@ function BlogPost() {
 
         {/* CONTENT */}
         <MarkdownRenderer content={post.content} />
+
+        <AdSlot placement="blogPost" />
 
         {/* COMMENTS */}
         <CommentSection slug={post.slug} />

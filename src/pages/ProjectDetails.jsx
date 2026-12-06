@@ -32,6 +32,8 @@ from "../components/common/SEO";
 import { SITE_URL, absoluteUrl } from "../lib/site";
 
 import NotFound from "./NotFound";
+
+import AdSlot from "../components/ads/AdSlot";
 function ProjectDetails() {
 
   const { slug } =
@@ -777,6 +779,8 @@ if (!project) {
           </div>
 
         )}
+
+        <AdSlot placement="project" />
 
       </Container>
 

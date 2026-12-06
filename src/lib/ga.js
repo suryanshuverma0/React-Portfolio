@@ -55,6 +55,11 @@ const isOptedOut = () => {
   }
 };
 
+// True on any browser an admin has signed in on (see optOutOfGA). Ads use
+// it too, so you never see — or accidentally click — your own ads, which
+// AdSense treats as invalid traffic.
+export const isOwnerBrowser = isOptedOut;
+
 const isIgnoredPath = (path) =>
   new URLSearchParams(window.location.search).has("preview") ||
   IGNORED_PATH_PREFIXES.some((prefix) => path.startsWith(prefix));

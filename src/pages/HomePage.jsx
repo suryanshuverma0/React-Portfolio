@@ -36,6 +36,10 @@ import Footer from "../components/layout/Footer";
 
 import SEO from "../components/common/SEO";
 
+import AdSlot from "../components/ads/AdSlot";
+
+import Container from "../components/ui/Container";
+
 import { getPublicSettings } from "../services/public.settings.service";
 
 import { useAppearance } from "../lib/appearance";
@@ -140,6 +144,10 @@ function HomePage() {
             </SectionIndexContext.Provider>
           );
         })}
+
+        <Container>
+          <AdSlot placement="home" />
+        </Container>
       </main>
 
       <Footer />

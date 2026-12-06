@@ -61,6 +61,7 @@ import {
   ResumeBuilder,
   ResearchAdmin,
   ProductsAdmin,
+  AdsAdmin,
 } from "./admin/adminPages";
 import LifeGate from "./admin/life/LifeGate";
 
@@ -77,6 +78,7 @@ const ProjectDetails = lazy(loadProjectDetails);
 const Blog = lazy(loadBlog);
 const BlogPost = lazy(loadBlogPost);
 const NotFound = lazy(() => import("./pages/NotFound"));
+const Privacy = lazy(() => import("./pages/Privacy"));
 const VerifyPage = lazy(() => import("./pages/VerifyPage"));
 const Login = lazy(() => import("./pages/Login"));
 const Register = lazy(() => import("./pages/Register"));
@@ -224,6 +226,8 @@ function App() {
               />
               {/* NFC business card — deliberately outside PublicGate so a
                   tap still works while the portfolio is in maintenance. */}
+              {/* Linked from the AdSense consent message, so never gated. */}
+              <Route path="/privacy" element={<Privacy />} />
               <Route path="/card" element={<CardPage />} />
               {/* Shared resumes and QR device sign-in work even in maintenance mode. */}
               <Route path="/resume" element={<ResumePublic />} />
@@ -347,6 +351,7 @@ function App() {
                 <Route path="audit" element={<AuditLog />} />
                 <Route path="system" element={<SystemHealth />} />
                 <Route path="settings" element={<Settings />} />
+                <Route path="ads" element={<AdsAdmin />} />
                 <Route path="appearance" element={<Appearance />} />
                 <Route path="sections" element={<Appearance key="sections" initialTab="layout" />} />
                 <Route path="devices" element={<Devices />} />

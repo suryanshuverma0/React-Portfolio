@@ -36,6 +36,7 @@ import {
   CalendarDays,
   Bookmark as BookmarkIcon,
   Presentation,
+  Megaphone,
 } from "lucide-react";
 
 /*
@@ -113,6 +114,7 @@ export const sidebarLinks = [
       { label: "System Health", path: "/dashboard/system", icon: HeartPulse, keywords: "status uptime database redis" },
       { label: "Automations", path: "/dashboard/automations", icon: Workflow, keywords: "alerts backups email" },
       { label: "Storage", path: "/dashboard/storage", icon: Database, keywords: "files images cloudinary" },
+      { label: "Ads", path: "/dashboard/ads", icon: Megaphone, keywords: "adsense google ads monetize earn revenue ads.txt publisher" },
       { label: "Settings", path: "/dashboard/settings", icon: Settings, keywords: "site seo contact socials maintenance" },
     ],
   },

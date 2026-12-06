@@ -981,3 +981,27 @@ input:-webkit-autofill {
 @media (prefers-reduced-motion: reduce) {
   .auth-aurora { animation: none; }
 }
+
+/* ========================================
+   ADSENSE SLOTS (components/ads/AdSlot.jsx)
+========================================= */
+
+.ad-slot {
+  margin-block: 3rem;
+  min-height: 0;
+}
+
+.ad-slot-label {
+  font-size: 0.6875rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-muted);
+  opacity: 0.7;
+  margin-bottom: 0.5rem;
+  text-align: center;
+}
+
+/* No ad to show: collapse the whole block, label included. */
+.ad-slot:has(ins.adsbygoogle[data-ad-status="unfilled"]) {
+  display: none;
+}

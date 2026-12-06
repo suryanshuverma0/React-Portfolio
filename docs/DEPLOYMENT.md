@@ -69,7 +69,18 @@ Not sent to GA: `/dashboard/*`, `/reset-password/*`, `/link-passkey/*`, `/card?p
 
 ---
 
-## 6. Verify the deployment
+## 6. Google AdSense
+
+Ads are configured from **admin → Ads** (stored by the backend's `/api/v1/ads` module), so nothing here needs a redeploy.
+
+1. Sign in to [AdSense](https://adsense.google.com) and add the site `suryanshuverma.com.np`.
+2. Copy the publisher ID (`ca-pub-…`, AdSense → Account → Account information) into admin → Ads and **Save** with the switch still off. This publishes `https://www.suryanshuverma.com.np/ads.txt` (rewritten to the backend in `vercel.json`). In AdSense, choose the **ads.txt snippet** verification method and request review.
+3. In AdSense → Privacy & messaging, publish the **European regulations** consent message. Google requires a certified consent banner for visitors from the EEA, UK and Switzerland; it is served by the AdSense script itself and the CSP already allows it.
+4. Once the site is approved, create one **Display ad** unit per placement (AdSense → Ads → By ad unit), paste each `data-ad-slot` number into admin → Ads, switch the placements and the master switch on, and save.
+
+Ads load only in production builds on the real domain, never under `/dashboard`, and never on a browser an admin has signed in on (the same opt-out GA uses), so your own visits can't produce invalid clicks.
+
+## 7. Verify the deployment
 
 - [ ] Home page loads and all sections render data.
 - [ ] Refreshing `/blog` or `/projects/<slug>` doesn't 404.
