@@ -1001,6 +1001,32 @@ input:-webkit-autofill {
   text-align: center;
 }
 
+/* Placeholder shown while AdSense decides what goes in the slot. */
+.ad-slot-loader {
+  height: 7.5rem;
+  border-radius: 0.75rem;
+  border: 1px solid var(--color-border);
+  background:
+    linear-gradient(
+      100deg,
+      transparent 20%,
+      color-mix(in srgb, var(--color-border) 70%, transparent) 50%,
+      transparent 80%
+    )
+    var(--color-surface);
+  background-size: 200% 100%;
+  animation: ad-slot-shimmer 1.6s ease-in-out infinite;
+}
+
+@keyframes ad-slot-shimmer {
+  from { background-position: 150% 0; }
+  to { background-position: -50% 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ad-slot-loader { animation: none; }
+}
+
 /* No ad to show: collapse the whole block, label included. */
 .ad-slot:has(ins.adsbygoogle[data-ad-status="unfilled"]) {
   display: none;

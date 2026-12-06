@@ -7,12 +7,20 @@ import { PLACEMENTS, canShowAds, getPublicAdsConfig, loadAdSenseScript } from ".
 /*
   One responsive AdSense display unit. Renders nothing unless ads are on
   in admin → Ads, this placement is on with a slot ID, and canShowAds()
-  allows this browser. If AdSense has no ad to fill it, the whole block
-  (label included) is hidden by the .ad-slot rules in globals.css.
+  allows this browser.
+
+  While AdSense is working on the slot, a shimmering placeholder holds its
+  place. When an ad arrives the placeholder goes away; when AdSense says it
+  has nothing to show (for example while the site is still under review),
+  or says nothing at all within FILL_TIMEOUT_MS (an ad blocker), the whole
+  block collapses, label included.
 */
+
+const FILL_TIMEOUT_MS = 10000;
 function AdSlot({ placement, className = "" }) {
   const { user } = useAuth();
   const [ad, setAd] = useState(null);
+  const [fillStatus, setFillStatus] = useState("loading");
   const insRef = useRef(null);
 
   const isAdmin = user?.role === "admin";
@@ -53,11 +61,40 @@ function AdSlot({ placement, className = "" }) {
     }
   }, [ad]);
 
-  if (!ad) return null;
+  // Follow the data-ad-status attribute AdSense sets on the <ins> once it
+  // has decided: "filled" or "unfilled".
+  useEffect(() => {
+    const ins = insRef.current;
+    if (!ad || !ins) return undefined;
+
+    const readStatus = () => {
+      const status = ins.getAttribute("data-ad-status");
+      if (status === "filled" || status === "unfilled") setFillStatus(status);
+      return status;
+    };
+
+    if (readStatus()) return undefined;
+
+    const observer = new MutationObserver(readStatus);
+    observer.observe(ins, { attributes: true, attributeFilter: ["data-ad-status"] });
+
+    const timer = window.setTimeout(() => {
+      if (!ins.getAttribute("data-ad-status")) setFillStatus("unfilled");
+    }, FILL_TIMEOUT_MS);
+
+    return () => {
+      observer.disconnect();
+      window.clearTimeout(timer);
+    };
+  }, [ad]);
+
+  if (!ad || fillStatus === "unfilled") return null;
 
   return (
     <aside className={`ad-slot ${className}`} aria-label="Advertisement">
       <p className="ad-slot-label">Advertisement</p>
+
+      {fillStatus === "loading" && <div className="ad-slot-loader" aria-hidden="true" />}
 
       <ins
         ref={insRef}
