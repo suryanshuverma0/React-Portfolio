@@ -26,7 +26,6 @@ function Products() {
               Things I&apos;ve shipped — <span className="text-accent">live and in use.</span>
             </>
           }
-          description="Real products running in production: open them, try them, use them."
         />
 
         <div className={`grid gap-6 ${products.length > 1 ? "md:grid-cols-2" : "mx-auto max-w-3xl"}`}>

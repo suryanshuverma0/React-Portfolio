@@ -3,8 +3,6 @@ import PropTypes from "prop-types";
 import { ArrowUpRight, MapPin } from "lucide-react";
 
 import { formatExperienceRange } from "../../lib/date";
-import { trackPointer } from "../../lib/pointer";
-
 /*
   One row of the experience timeline: dates and duration in a mono rail on
   the left, the role on a panel to the right. Dates arrive as ISO strings
@@ -67,11 +65,10 @@ function ExperienceCard({ experience, last = false }) {
       {/* PANEL */}
 
       <article
-        onMouseMove={trackPointer}
         className={`
           panel
           panel-hover
-          spotlight
+          
 
           p-5
           sm:p-7
@@ -88,7 +85,7 @@ function ExperienceCard({ experience, last = false }) {
 
         <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-4">
           <div className="min-w-0">
-            <h3 className="text-[20px] md:text-[24px] font-semibold tracking-[-0.03em] leading-tight">
+            <h3 className="text-[18px] md:text-[20px] font-semibold tracking-[-0.03em] leading-tight">
               {experience.role}
             </h3>
 

@@ -155,7 +155,7 @@ function BlogPost() {
 
         {/* COVER IMAGE */}
         {post.coverImage && (
-          <div className="mb-10 md:mb-14 rounded-3xl overflow-hidden border border-border">
+          <div className="mb-10 md:mb-14 rounded-xl overflow-hidden border border-border">
             <img
               src={post.coverImage}
               alt={title}

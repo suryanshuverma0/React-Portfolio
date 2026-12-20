@@ -8,13 +8,12 @@ import TechMarquee from "../components/home/TechMarquee";
 
 import SmoothScroll from "../components/motion/SmoothScroll";
 
-import Cursor from "../components/motion/Cursor";
-
-import FAQ from "../components/sections/FAQ/FAQ";
 
 import About from "../components/sections/About";
 
 import Experience from "../components/sections/Experience/Experience";
+
+import Education from "../components/sections/Education/Education";
 
 import Skills from "../components/sections/Skills/Skills";
 
@@ -55,13 +54,13 @@ const SECTIONS = {
   research: Research,
   about: About,
   experience: Experience,
+  education: Education,
   projects: Projects,
   products: Products,
   skills: Skills,
   services: Services,
   certificates: Certificates,
   "coding-activity": CodingActivity,
-  faq: FAQ,
   contact: Contact,
 };
 
@@ -125,8 +124,6 @@ function HomePage() {
       {seo}
 
       {effects.smoothScroll && <SmoothScroll />}
-
-      {effects.cursor && <Cursor />}
 
       {effects.grain && <div aria-hidden="true" className="grain" />}
 

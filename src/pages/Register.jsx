@@ -218,7 +218,7 @@ function Register() {
           <AuthInput label="Email" type="email" placeholder="you@example.com" autoComplete="email" error={errors.email?.message} required {...register("email")} />
 
           {/* PASSKEY SIGN-UP — uses the email above */}
-          <div className="rounded-2xl border border-border bg-surface/50 p-3.5">
+          <div className="rounded-xl border border-border bg-surface/50 p-3.5">
             <PasskeyLoginButton label="Sign up with a passkey" onClick={handlePasskeySignup} loading={passkeyLoading} />
             <p className="mt-2.5 flex items-start gap-2 text-[12px] leading-relaxed text-muted">
               <Sparkles size={13} className="mt-0.5 shrink-0" />

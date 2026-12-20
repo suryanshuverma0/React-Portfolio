@@ -2,7 +2,7 @@ import { Link, useLocation } from "react-router-dom";
 
 import { motion } from "framer-motion";
 
-function NavItem({ item, mobile = false, active = false, onClick, index = 0 }) {
+function NavItem({ item, mobile = false, active = false, onClick }) {
   const location = useLocation();
 
   const isHash = item.href.startsWith("#");
@@ -31,15 +31,15 @@ function NavItem({ item, mobile = false, active = false, onClick, index = 0 }) {
           items-center
           justify-between
 
-          py-3.5
+          py-3
 
           border-b
           border-border
 
-          text-[22px]
-          font-semibold
+          text-[17px]
+          font-medium
 
-          tracking-[-0.03em]
+          tracking-tight
 
           transition-colors
 
@@ -47,8 +47,6 @@ function NavItem({ item, mobile = false, active = false, onClick, index = 0 }) {
         `}
       >
         {item.mobileLabel}
-
-        <span className="text-eyebrow">{String(index + 1).padStart(2, "0")}</span>
       </LinkComponent>
     );
   }
@@ -63,16 +61,15 @@ function NavItem({ item, mobile = false, active = false, onClick, index = 0 }) {
         isolate
 
         h-9
-        px-3
-        xl:px-3.5
+        px-3.5
 
         inline-flex
         items-center
         justify-center
 
-        rounded-full
+        rounded-lg
 
-        text-[13.5px]
+        text-[14px]
         font-medium
 
         tracking-tight
@@ -80,7 +77,7 @@ function NavItem({ item, mobile = false, active = false, onClick, index = 0 }) {
         transition-colors
         duration-200
 
-        ${active ? "text-background" : "text-secondary hover:text-primary"}
+        ${active ? "text-primary" : "text-secondary hover:text-primary"}
       `}
     >
       {/* Shared pill that slides between the active items */}
@@ -88,7 +85,7 @@ function NavItem({ item, mobile = false, active = false, onClick, index = 0 }) {
         <motion.span
           layoutId="nav-active"
           transition={{ type: "spring", stiffness: 420, damping: 36 }}
-          className="absolute inset-0 -z-10 rounded-full bg-primary"
+          className="absolute inset-0 -z-10 rounded-lg bg-surface"
         />
       )}
 

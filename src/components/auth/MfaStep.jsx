@@ -47,9 +47,9 @@ function MfaStep({ challenge, onDone, onCancel }) {
       <motion.div
         initial={{ opacity: 0, y: 14, scale: 0.97 }}
         animate={{ opacity: 1, y: 0, scale: 1 }}
-        className="w-full max-w-sm rounded-3xl border border-border bg-card p-7 shadow-2xl"
+        className="w-full max-w-sm rounded-xl border border-border bg-card p-7 shadow-2xl"
       >
-        <div className="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-2xl bg-surface">
+        <div className="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-xl bg-surface">
           {mode === "totp" ? <ShieldCheck size={26} /> : <KeyRound size={24} />}
         </div>
         <h2 className="text-center text-title">{mode === "totp" ? "Enter your code" : "Use a backup code"}</h2>
@@ -76,12 +76,12 @@ function MfaStep({ challenge, onDone, onCancel }) {
             inputMode={mode === "totp" ? "numeric" : "text"}
             autoComplete="one-time-code"
             placeholder={mode === "totp" ? "123456" : "abcde-12345"}
-            className={`h-14 w-full rounded-2xl border bg-surface text-center font-mono outline-none transition focus:border-primary ${mode === "totp" ? "text-3xl tracking-[0.45em]" : "text-xl tracking-wider"} ${error ? "border-red-500" : "border-border"}`}
+            className={`h-14 w-full rounded-xl border bg-surface text-center font-mono outline-none transition focus:border-primary ${mode === "totp" ? "text-3xl tracking-[0.45em]" : "text-xl tracking-wider"} ${error ? "border-red-500" : "border-border"}`}
             aria-label={mode === "totp" ? "6-digit code" : "Backup code"}
             aria-invalid={Boolean(error)}
           />
           {error && <p className="text-center text-sm text-red-500">{error}</p>}
-          <button type="submit" disabled={busy} className="flex h-12 w-full items-center justify-center gap-2 rounded-2xl bg-primary font-medium text-background disabled:opacity-60">
+          <button type="submit" disabled={busy} className="flex h-12 w-full items-center justify-center gap-2 rounded-xl bg-primary font-medium text-background disabled:opacity-60">
             {busy && <Loader2 size={17} className="animate-spin" />} Verify
           </button>
         </form>

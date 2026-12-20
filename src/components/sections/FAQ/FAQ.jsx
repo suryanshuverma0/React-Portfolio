@@ -39,7 +39,7 @@ function FAQItem({ item, open, onToggle }) {
             text-left
           "
         >
-          <span className="text-[18px] md:text-[22px] font-semibold tracking-[-0.03em] leading-snug">
+          <span className="text-[16px] md:text-[18px] font-semibold tracking-[-0.03em] leading-snug">
             {item.question}
           </span>
 
@@ -111,7 +111,6 @@ function FAQ() {
               Quick answers, <span className="text-accent">straight up.</span>
             </>
           }
-          description="The things people most often ask — about the research, the work, and how to get in touch."
         />
 
         <motion.ul

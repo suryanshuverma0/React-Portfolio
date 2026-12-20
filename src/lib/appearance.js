@@ -30,16 +30,16 @@ import { useSyncExternalStore } from "react";
 // stays first. `anchor` is the in-page id the navbar links to.
 export const SECTION_DEFS = [
   { id: "marquee", label: "Tech marquee", hint: "Scrolling strip of technologies under the hero", anchor: null },
-  { id: "research", label: "Research", hint: "Published paper and results", anchor: "research" },
   { id: "about", label: "About", hint: "Bio and background", anchor: "about" },
   { id: "experience", label: "Experience", hint: "Work history timeline", anchor: "experience" },
+  { id: "education", label: "Education", hint: "Degrees and schools", anchor: "education" },
   { id: "projects", label: "Projects", hint: "Featured and other projects", anchor: "projects" },
-  { id: "products", label: "Products", hint: "Live products and apps (shows once you add one)", anchor: "products" },
+  { id: "research", label: "Research", hint: "Published paper and results", anchor: "research" },
   { id: "skills", label: "Skills", hint: "Technologies and tools", anchor: "skills" },
   { id: "services", label: "Services", hint: "What you offer", anchor: "services" },
+  { id: "products", label: "Products", hint: "Live products and apps (shows once you add one)", anchor: "products" },
   { id: "certificates", label: "Certificates", hint: "Certifications gallery", anchor: "certificates" },
   { id: "coding-activity", label: "Coding activity", hint: "GitHub / LeetCode activity", anchor: "coding-activity" },
-  { id: "faq", label: "FAQ", hint: "Frequently asked questions", anchor: "faq" },
   { id: "contact", label: "Contact", hint: "Contact form and links", anchor: "contact" },
 ];
 
@@ -118,10 +118,10 @@ export const PRESETS = [
   {
     id: "monochrome",
     name: "Monochrome",
-    description: "The original black-and-white editorial look",
+    description: "Clean black-and-white look",
     colors: {
-      light: { background: "#ffffff", surface: "#f3f4f6", card: "#f8fafc", primary: "#0a0a0a", secondary: "#525252", muted: "#737373", border: "#e4e4e7", borderStrong: "#d4d4d8", accent: "#0a0a0a" },
-      dark: { background: "#0a0a0a", surface: "#111111", card: "#171717", primary: "#fafafa", secondary: "#a1a1aa", muted: "#71717a", border: "#232323", borderStrong: "#333333", accent: "#fafafa" },
+      light: { background: "#ffffff", surface: "#f4f4f5", card: "#fafafa", primary: "#0a0a0a", secondary: "#52525b", muted: "#71717a", border: "#e4e4e7", borderStrong: "#d4d4d8", accent: "#0a0a0a" },
+      dark: { background: "#09090b", surface: "#111113", card: "#141417", primary: "#fafafa", secondary: "#a1a1aa", muted: "#71717a", border: "#232326", borderStrong: "#34343a", accent: "#fafafa" },
     },
     typography: { headingFont: "Geist", bodyFont: "Geist", accentFont: "Instrument Serif", monoFont: "Geist Mono" },
   },
@@ -190,8 +190,8 @@ export const DEFAULT_APPEARANCE = {
     headingWeight: 600,
     headingTracking: 1,
   },
-  shape: { roundness: 1, buttons: "pill" },
-  effects: { grain: true, cursor: true, smoothScroll: true, sectionNumbers: true, accentButtons: false },
+  shape: { roundness: 1, buttons: "rounded" },
+  effects: { grain: false, cursor: false, smoothScroll: true, sectionNumbers: true, accentButtons: false },
   defaultMode: "system",
   sections: SECTION_DEFS.map(({ id }) => ({ id, visible: true })),
 };
@@ -278,13 +278,13 @@ const paletteVars = (p) =>
     `--site-accent:${p.accent}`,
     // Accent words keep inheriting their surroundings unless the accent
     // is a real colour of its own.
-    `--accent-ink:${p.accent === p.primary ? "inherit" : p.accent}`,
+    `--accent-ink:${p.accent === p.primary ? "var(--color-secondary)" : p.accent}`,
   ].join(";");
 
 // Tailwind v4 default radius scale (rem).
 const RADIUS_TOKENS = [["xs", 0.125], ["sm", 0.25], ["md", 0.375], ["lg", 0.5], ["xl", 0.75], ["2xl", 1], ["3xl", 1.5], ["4xl", 2]];
 
-const BUTTON_RADIUS = { pill: "999px", rounded: "calc(14px * var(--radius-scale))", square: "0px" };
+const BUTTON_RADIUS = { pill: "999px", rounded: "calc(10px * var(--radius-scale))", square: "0px" };
 
 export const buildAppearanceCss = (config) => {
   const { colors, typography: t, shape, effects } = config;

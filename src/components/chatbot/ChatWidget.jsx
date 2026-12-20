@@ -145,7 +145,7 @@ function ChatWidget() {
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 16, scale: 0.98 }}
             transition={{ duration: 0.18 }}
-            className={`absolute bottom-16 ${left ? "left-0" : "right-0"} w-[calc(100vw-2rem)] max-w-sm h-[min(560px,calc(100dvh-7rem))] flex flex-col rounded-3xl border border-border bg-background text-primary shadow-2xl overflow-hidden`}
+            className={`absolute bottom-16 ${left ? "left-0" : "right-0"} w-[calc(100vw-2rem)] max-w-sm h-[min(560px,calc(100dvh-7rem))] flex flex-col rounded-xl border border-border bg-background text-primary shadow-2xl overflow-hidden`}
           >
             <header className="flex items-center justify-between gap-3 px-4 py-3 border-b border-border">
               <div className="flex items-center gap-2.5 min-w-0">
@@ -170,7 +170,7 @@ function ChatWidget() {
             </header>
 
             <div ref={listRef} className="flex-1 overflow-y-auto px-4 py-4 space-y-3" aria-live="polite">
-              <div className="max-w-[85%] rounded-2xl rounded-bl-md bg-surface px-3.5 py-2.5 text-sm whitespace-pre-wrap">
+              <div className="max-w-[85%] rounded-xl rounded-bl-md bg-surface px-3.5 py-2.5 text-sm whitespace-pre-wrap">
                 {paused ? config.pausedMessage : config.greeting}
               </div>
 
@@ -192,7 +192,7 @@ function ChatWidget() {
               {session.messages.map((m, i) => (
                 <div key={i} className={`flex ${m.role === "user" ? "justify-end" : "justify-start"}`}>
                   <div
-                    className={`max-w-[85%] rounded-2xl px-3.5 py-2.5 text-sm whitespace-pre-wrap break-words ${
+                    className={`max-w-[85%] rounded-xl px-3.5 py-2.5 text-sm whitespace-pre-wrap break-words ${
                       m.role === "user"
                         ? "rounded-br-md bg-primary text-background"
                         : `rounded-bl-md bg-surface ${m.error ? "text-muted italic" : ""}`
@@ -204,7 +204,7 @@ function ChatWidget() {
               ))}
 
               {sending && (
-                <div className="flex gap-1 rounded-2xl rounded-bl-md bg-surface px-4 py-3 w-fit" aria-label="Assistant is typing">
+                <div className="flex gap-1 rounded-xl rounded-bl-md bg-surface px-4 py-3 w-fit" aria-label="Assistant is typing">
                   {[0, 1, 2].map((dot) => (
                     <motion.span
                       key={dot}
@@ -241,7 +241,7 @@ function ChatWidget() {
                   }}
                   placeholder={paused ? "Chat is paused" : "Ask a question…"}
                   aria-label="Your question"
-                  className="flex-1 resize-none max-h-28 rounded-2xl border border-border bg-surface px-3.5 py-2.5 text-sm outline-none focus:border-primary disabled:opacity-50"
+                  className="flex-1 resize-none max-h-28 rounded-xl border border-border bg-surface px-3.5 py-2.5 text-sm outline-none focus:border-primary disabled:opacity-50"
                 />
                 <button
                   type="submit"

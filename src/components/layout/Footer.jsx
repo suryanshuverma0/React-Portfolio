@@ -67,8 +67,8 @@ function Footer() {
       <Container>
         {/* TOP */}
 
-        <div className="grid grid-cols-1 lg:grid-cols-[1.4fr_1fr_1fr] gap-12 pt-16 md:pt-24 pb-14">
-          <div>
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-[1.25fr_1fr_auto] gap-12 lg:gap-x-16 pt-16 md:pt-24 pb-14">
+          <div className="sm:col-span-2 lg:col-span-1">
             <p className="text-eyebrow mb-5">Next step</p>
 
             <p className="text-[30px] md:text-[44px] font-semibold leading-[1.02] tracking-[-0.05em] max-w-md text-balance">
@@ -87,7 +87,7 @@ function Footer() {
           <nav aria-label="Footer">
             <p className="text-eyebrow mb-5">Navigate</p>
 
-            <ul className="grid grid-cols-2 gap-x-6 gap-y-3">
+            <ul className="grid grid-cols-2 gap-x-12 gap-y-3">
               {footerLinks.map((item) => (
                 <li key={item.label}>{renderLink(item)}</li>
               ))}

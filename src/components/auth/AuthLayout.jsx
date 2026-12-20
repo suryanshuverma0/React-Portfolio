@@ -48,7 +48,7 @@ function CardStack() {
             initial={{ opacity: 0, y: 40, z: 0 }}
             animate={{ opacity: 1, y: 0, z: 40 + i * 55 }}
             transition={{ delay: 0.15 + i * 0.12, duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
-            className="absolute left-0 right-0 mx-auto flex w-[86%] items-center gap-3.5 rounded-2xl border border-white/15 bg-white/[0.07] p-4 text-white shadow-[0_30px_60px_-30px_rgba(0,0,0,0.8)] backdrop-blur-xl"
+            className="absolute left-0 right-0 mx-auto flex w-[86%] items-center gap-3.5 rounded-xl border border-white/15 bg-white/[0.07] p-4 text-white shadow-[0_30px_60px_-30px_rgba(0,0,0,0.8)] backdrop-blur-xl"
             style={{ top: 30 + i * 78, transformStyle: "preserve-3d" }}
           >
             <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl" style={{ background: `color-mix(in srgb, ${tone} 35%, transparent)` }}>

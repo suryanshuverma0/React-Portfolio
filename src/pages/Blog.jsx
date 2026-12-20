@@ -166,7 +166,7 @@ function Blog() {
                 to={`/blog/${post.slug}`}
                 className="card glass-hover group flex flex-col"
               >
-                <div className="aspect-16/10 rounded-2xl overflow-hidden bg-surface mb-5">
+                <div className="aspect-16/10 rounded-xl overflow-hidden bg-surface mb-5">
                   {post.coverImage ? (
                     <img
                       src={post.coverImage}

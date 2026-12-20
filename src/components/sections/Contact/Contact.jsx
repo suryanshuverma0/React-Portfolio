@@ -36,8 +36,6 @@ import { sendMessage } from "../../../services/public.contact.service";
 import useBotTrap from "../../../hooks/useBotTrap";
 import { trackEvent } from "../../../lib/tracker";
 import { gaEvent } from "../../../lib/ga";
-import Magnetic from "../../motion/Magnetic";
-
 function Contact() {
 
   const [settings, setSettings] = useState(null);
@@ -183,7 +181,6 @@ function Contact() {
               {titleLead} <span className="text-accent">{titleAccent}</span>
             </>
           }
-          description={contactContent.description}
         />
 
         <div className="grid grid-cols-1 lg:grid-cols-[1fr_1.1fr] gap-5 lg:gap-6">
@@ -214,8 +211,10 @@ function Contact() {
 
                     max-w-full
 
-                    text-[22px]
-                    sm:text-[30px]
+                    text-[16px]
+                    min-[400px]:text-[18px]
+                    sm:text-[24px]
+                    [overflow-wrap:anywhere]
 
                     font-semibold
 
@@ -238,11 +237,9 @@ function Contact() {
                 </a>
 
                 <div className="mt-6 flex flex-wrap gap-2">
-                  <Magnetic>
                     <a href={primaryEmail.href} className="btn btn-primary">
                       Send an email
                     </a>
-                  </Magnetic>
 
                   <button type="button" onClick={copyEmail} className="btn btn-outline">
                     {copied ? <Check size={15} aria-hidden="true" /> : <Copy size={15} aria-hidden="true" />}
@@ -262,7 +259,7 @@ function Contact() {
 
                     return (
                       <div key={index} className="flex items-center gap-4">
-                        <span className="h-11 w-11 shrink-0 rounded-full border border-border bg-background flex items-center justify-center">
+                        <span className="h-11 w-11 shrink-0 rounded-lg border border-border bg-background flex items-center justify-center">
                           {Icon && <Icon size={15} />}
                         </span>
 
@@ -303,7 +300,7 @@ function Contact() {
                         h-11
                         w-11
 
-                        rounded-full
+                        rounded-lg
 
                         border
                         border-border
@@ -446,7 +443,7 @@ const fieldClass = `
 
   px-4
 
-  rounded-2xl
+  rounded-xl
 
   bg-background
 

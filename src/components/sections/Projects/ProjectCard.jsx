@@ -1,239 +1,95 @@
 import PropTypes from "prop-types";
-
 import { motion } from "framer-motion";
-
-import { ArrowUpRight } from "lucide-react";
-
+import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { FaGithub } from "react-icons/fa";
-
 import { Link } from "react-router-dom";
 
-import { trackPointer } from "../../../lib/pointer";
 import { useReadyImage } from "../Products/productMedia";
 
-const iconLinkClass = `
-  h-10
-  w-10
+const iconLinkClass =
+  "h-8 w-8 rounded-md inline-flex items-center justify-center text-muted transition-colors hover:bg-surface hover:text-primary";
 
-  rounded-full
-
-  border
-  border-border
-
-  inline-flex
-  items-center
-  justify-center
-
-  text-secondary
-
-  transition-colors
-  duration-200
-
-  hover:border-primary
-  hover:text-primary
-`;
-
-/*
-  `lead` renders the first featured project full-width with its summary,
-  so the most substantial work is easy to find without shrinking the rest
-  of the grid.
-*/
-function ProjectCard({ project, index, lead = false }) {
+/* Compact project card: cover, category, title, two-line summary, stack and links. */
+function ProjectCard({ project, index }) {
   const technologies = project.technologies || [];
   const cover = useReadyImage(project.thumbnail || "");
+  const href = `/projects/${project.slug}`;
 
   return (
     <motion.article
-      initial={{ opacity: 0, y: 28 }}
+      initial={{ opacity: 0, y: 20 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: "-60px" }}
-      transition={{ duration: 0.6, delay: (index % 2) * 0.08, ease: [0.22, 1, 0.36, 1] }}
-      onMouseMove={trackPointer}
-      className={`
-        panel
-        panel-hover
-        spotlight
-
-        group
-
-        h-full
-
-        p-3
-
-        flex
-        flex-col
-
-        ${lead ? "lg:col-span-2 lg:grid lg:grid-cols-[1.25fr_1fr] lg:gap-2" : ""}
-      `}
+      transition={{ duration: 0.45, delay: (index % 3) * 0.06, ease: [0.22, 1, 0.36, 1] }}
+      className="panel panel-hover group flex h-full flex-col overflow-hidden"
     >
-      {/* THUMBNAIL */}
-
-      <Link
-        to={`/projects/${project.slug}`}
-        tabIndex={-1}
-        aria-hidden="true"
-        className={`
-          relative
-
-          block
-
-          w-full
-
-          self-start
-
-          ${lead ? "aspect-[16/10]" : "aspect-[16/9]"}
-
-          overflow-hidden
-
-          rounded-[calc(20px*var(--radius-scale))]
-
-          border
-          border-border
-
-          bg-surface
-        `}
-      >
+      {/* COVER */}
+      <Link to={href} tabIndex={-1} aria-hidden="true" className="relative block aspect-[16/10] overflow-hidden border-b border-border bg-surface">
         {cover ? (
-        <img
-          src={cover}
-          alt=""
-          loading="lazy"
-          decoding="async"
-          className={`
-            absolute
-            inset-0
-
-            h-full
-            w-full
-
-            object-cover
-            object-top
-
-            transition-transform
-            duration-700
-            ease-out
-
-            group-hover:scale-[1.03]
-          `}
-        />
+          <img
+            src={cover}
+            alt=""
+            loading="lazy"
+            decoding="async"
+            className="absolute inset-0 h-full w-full object-cover object-top transition-transform duration-500 ease-out group-hover:scale-[1.04]"
+          />
         ) : (
           <span className="absolute inset-0 animate-pulse bg-surface" aria-hidden="true" />
         )}
-
-        <span
-          className="
-            absolute
-            top-3
-            left-3
-
-            chip
-
-            bg-background/85!
-            backdrop-blur-md
-
-            text-primary!
-          "
-        >
-          {project.category}
-        </span>
       </Link>
 
       {/* CONTENT */}
+      <div className="flex flex-1 flex-col p-5">
+        <div className="flex items-center justify-between gap-3">
+          <p className="text-[12px] font-medium uppercase tracking-[0.08em] text-muted">{project.category}</p>
+          {project.featured && (
+            <span className="rounded-md bg-primary px-1.5 py-0.5 text-[10.5px] font-semibold uppercase tracking-[0.06em] text-background">
+              Featured
+            </span>
+          )}
+        </div>
 
-      <div className={`flex-1 flex flex-col p-3 pt-5 ${lead ? "lg:p-6" : ""}`}>
-        {lead && <p className="text-eyebrow text-primary! mb-4">Featured project</p>}
-
-        <h3
-          className={`
-            ${lead ? "text-[26px] md:text-[32px]" : "text-[21px] md:text-[23px]"}
-
-            font-semibold
-
-            leading-[1.15]
-
-            tracking-[-0.035em]
-
-            text-balance
-          `}
-        >
-          <Link to={`/projects/${project.slug}`} className="hover:opacity-75 transition-opacity">
+        <h3 className="mt-2 text-[17px] font-semibold leading-snug tracking-[-0.015em] text-primary">
+          <Link to={href} className="hover:underline decoration-border-strong underline-offset-4">
             {project.title}
           </Link>
         </h3>
 
-        {lead && project.description && (
-          <p className="text-body mt-4 line-clamp-5 text-pretty">{project.description}</p>
+        {project.description && <p className="mt-2 line-clamp-2 text-[14px] leading-6 text-muted">{project.description}</p>}
+
+        {technologies.length > 0 && (
+          <ul className="mt-4 flex flex-wrap gap-1.5">
+            {technologies.slice(0, 4).map((tech) => (
+              <li key={tech} className="rounded-md border border-border px-2 py-0.5 text-[12px] text-secondary">
+                {tech}
+              </li>
+            ))}
+            {technologies.length > 4 && (
+              <li className="px-1 py-0.5 text-[12px] text-muted">+{technologies.length - 4}</li>
+            )}
+          </ul>
         )}
 
-        {/* TECH STACK */}
-
-        <div className="mt-5 mb-7 flex flex-wrap gap-2">
-          {technologies.slice(0, lead ? 6 : 3).map((tech) => (
-            <span key={tech} className="chip">
-              {tech}
-            </span>
-          ))}
-        </div>
-
-        {/* CTA */}
-
-        <div className="mt-auto flex items-center justify-between gap-3 pt-5 border-t border-border">
+        {/* LINKS */}
+        <div className="mt-auto flex items-center justify-between gap-3 pt-5">
           <Link
-            to={`/projects/${project.slug}`}
+            to={href}
             aria-label={`Case study: ${project.title}`}
-            className="group/cta inline-flex items-center gap-2 text-[14px] font-medium tracking-tight"
+            className="group/cta inline-flex items-center gap-1.5 text-[14px] font-medium text-primary"
           >
-            View case study
-            <span
-              className="
-                h-8
-                w-8
-
-                rounded-full
-
-                bg-primary
-
-                text-background
-
-                inline-flex
-                items-center
-                justify-center
-
-                transition-transform
-                duration-300
-
-                group-hover/cta:rotate-45
-              "
-            >
-              <ArrowUpRight size={15} aria-hidden="true" />
-            </span>
+            Case study
+            <ArrowRight size={15} aria-hidden="true" className="transition-transform duration-200 group-hover/cta:translate-x-0.5" />
           </Link>
 
-          {/* LINKS — only rendered when the project actually has them */}
-
-          <div className="flex items-center gap-2">
+          <div className="flex items-center gap-1">
             {project.githubUrl && (
-              <a
-                href={project.githubUrl}
-                target="_blank"
-                rel="noreferrer"
-                aria-label={`GitHub: ${project.title}`}
-                className={iconLinkClass}
-              >
+              <a href={project.githubUrl} target="_blank" rel="noreferrer" aria-label={`GitHub: ${project.title}`} className={iconLinkClass}>
                 <FaGithub size={16} />
               </a>
             )}
-
             {project.liveUrl && (
-              <a
-                href={project.liveUrl}
-                target="_blank"
-                rel="noreferrer"
-                aria-label={`Live: ${project.title}`}
-                className="btn btn-outline h-10! px-4! text-[13px]!"
-              >
-                Live
-                <ArrowUpRight size={14} aria-hidden="true" />
+              <a href={project.liveUrl} target="_blank" rel="noreferrer" aria-label={`Live: ${project.title}`} className={iconLinkClass}>
+                <ArrowUpRight size={16} />
               </a>
             )}
           </div>
@@ -253,9 +109,9 @@ ProjectCard.propTypes = {
     technologies: PropTypes.array,
     githubUrl: PropTypes.string,
     liveUrl: PropTypes.string,
+    featured: PropTypes.bool,
   }).isRequired,
   index: PropTypes.number.isRequired,
-  lead: PropTypes.bool,
 };
 
 export default ProjectCard;

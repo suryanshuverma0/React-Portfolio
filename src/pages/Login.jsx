@@ -280,7 +280,7 @@ function Login() {
         </form>
 
         {/* LINK EXISTING ACCOUNT TO THIS DEVICE */}
-        <div className="rounded-2xl border border-dashed border-border p-4">
+        <div className="rounded-xl border border-dashed border-border p-4">
           {linkSent ? (
             <p className="flex items-start gap-2.5 text-small text-secondary">
               <MailCheck size={18} className="mt-0.5 shrink-0 text-emerald-500" />

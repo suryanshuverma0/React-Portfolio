@@ -1,6 +1,6 @@
-import { motion } from "framer-motion";
+import { AnimatePresence, motion } from "framer-motion";
 
-import { ArrowUpRight, BadgeCheck } from "lucide-react";
+import { ArrowUpRight, BadgeCheck, ChevronLeft, ChevronRight } from "lucide-react";
 
 import { useEffect, useState } from "react";
 
@@ -11,8 +11,6 @@ import SectionTitle from "../../ui/SectionTitle";
 import { certificatesContent } from "../../content/certificatesContent";
 
 import { getPublicCertificates } from "../../../services/public.certificate.service";
-
-import { trackPointer } from "../../../lib/pointer";
 
 function Certificates() {
   const [certificates, setCertificates] = useState([]);
@@ -34,6 +32,19 @@ function Certificates() {
   const displayCertificates =
     certificates.length > 0 ? certificates : certificatesContent;
 
+  const count = displayCertificates.length;
+  const [[index, direction], setSlide] = useState([0, 0]);
+  const current = displayCertificates[Math.min(index, count - 1)];
+
+  const go = (step) => setSlide(([i]) => [(i + step + count) % count, step]);
+  const jump = (target) => setSlide(([i]) => [target, target > i ? 1 : -1]);
+
+  // Keyboard arrows while the slider has focus.
+  const onKeyDown = (event) => {
+    if (event.key === "ArrowRight") go(1);
+    if (event.key === "ArrowLeft") go(-1);
+  };
+
   return (
     <section id="certificates" className="section">
       <Container>
@@ -46,97 +57,120 @@ function Certificates() {
               <span className="text-accent">learning milestones.</span>
             </>
           }
-          description="Selected certifications across backend engineering, blockchain systems, and software development — each one independently verifiable."
         />
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
-          {displayCertificates.map((item, index) => (
-            <motion.article
-              key={item._id || index}
-              initial={{ opacity: 0, y: 24 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: "-40px" }}
-              transition={{ duration: 0.6, delay: (index % 3) * 0.06, ease: [0.22, 1, 0.36, 1] }}
-              onMouseMove={trackPointer}
-              className="panel panel-hover spotlight group p-3 flex flex-col"
-            >
-              <div className="overflow-hidden rounded-[calc(20px*var(--radius-scale))] border border-border bg-surface">
-                <img
-                  src={item.image?.url || item.image}
-                  alt={item.title}
-                  loading="lazy"
-                  decoding="async"
-                  className="
-                    w-full
-
-                    aspect-[16/11]
-
-                    object-cover
-
-                    transition-transform
-                    duration-700
-
-                    group-hover:scale-[1.03]
-                  "
-                />
-              </div>
-
-              <div className="flex-1 flex flex-col p-3 pt-5">
-                <p className="text-eyebrow mb-3">
-                  {item.issuer}
-                  {item.year && ` · ${item.year}`}
-                </p>
-
-                <h3 className="text-[17px] font-semibold tracking-[-0.02em] leading-snug text-balance mb-6">
-                  {item.title}
-                </h3>
-
-                {item.verifyUrl && (
-                  <a
-                    href={item.verifyUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    aria-label={`Verify ${item.title} (opens in a new tab)`}
-                    className="
-                      mt-auto
-
-                      inline-flex
-                      items-center
-                      justify-between
-
-                      gap-2
-
-                      pt-4
-
-                      border-t
-                      border-border
-
-                      text-[13px]
-                      font-medium
-
-                      text-secondary
-
-                      transition-colors
-
-                      hover:text-primary
-                    "
-                  >
-                    <span className="inline-flex items-center gap-2">
-                      <BadgeCheck size={15} aria-hidden="true" />
-                      Verify credential
-                    </span>
-
-                    <ArrowUpRight
-                      size={15}
-                      aria-hidden="true"
-                      className="transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+        {current && (
+          <div
+            role="region"
+            aria-roledescription="carousel"
+            aria-label="Certificates"
+            tabIndex={0}
+            onKeyDown={onKeyDown}
+            className="outline-none"
+          >
+            <div className="panel relative overflow-hidden">
+              <AnimatePresence mode="wait" initial={false} custom={direction}>
+                <motion.article
+                  key={current._id || index}
+                  custom={direction}
+                  variants={{
+                    enter: (d) => ({ opacity: 0, x: d >= 0 ? 40 : -40 }),
+                    center: { opacity: 1, x: 0 },
+                    exit: (d) => ({ opacity: 0, x: d >= 0 ? -40 : 40 }),
+                  }}
+                  initial="enter"
+                  animate="center"
+                  exit="exit"
+                  transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
+                  drag={count > 1 ? "x" : false}
+                  dragConstraints={{ left: 0, right: 0 }}
+                  dragElastic={0.2}
+                  onDragEnd={(_, info) => {
+                    if (info.offset.x < -60) go(1);
+                    else if (info.offset.x > 60) go(-1);
+                  }}
+                  aria-roledescription="slide"
+                  aria-label={`${index + 1} of ${count}`}
+                  className="grid grid-cols-1 md:grid-cols-[1.4fr_1fr]"
+                >
+                  <div className="border-b md:border-b-0 md:border-r border-border bg-surface p-4 sm:p-6">
+                    <img
+                      src={current.image?.url || current.image}
+                      alt={current.title}
+                      draggable="false"
+                      decoding="async"
+                      className="mx-auto aspect-[4/3] w-full max-w-xl rounded-lg border border-border object-contain bg-card select-none"
                     />
-                  </a>
-                )}
+                  </div>
+
+                  <div className="flex flex-col justify-center p-6 sm:p-8">
+                    <p className="font-mono text-[12px] text-muted tabular-nums">
+                      {String(index + 1).padStart(2, "0")} / {String(count).padStart(2, "0")}
+                    </p>
+                    <p className="mt-5 text-[12px] font-medium uppercase tracking-[0.08em] text-muted">
+                      {current.issuer}
+                      {current.year && ` · ${current.year}`}
+                    </p>
+                    <h3 className="mt-2 text-[20px] font-semibold leading-snug tracking-[-0.02em] text-primary text-balance">
+                      {current.title}
+                    </h3>
+
+                    {current.verifyUrl && (
+                      <a
+                        href={current.verifyUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        aria-label={`Verify ${current.title} (opens in a new tab)`}
+                        className="btn btn-outline mt-6 self-start"
+                      >
+                        <BadgeCheck size={15} aria-hidden="true" />
+                        Verify credential
+                        <ArrowUpRight size={14} aria-hidden="true" />
+                      </a>
+                    )}
+                  </div>
+                </motion.article>
+              </AnimatePresence>
+            </div>
+
+            {/* CONTROLS */}
+            {count > 1 && (
+              <div className="mt-6 flex items-center justify-between gap-4">
+                <div className="flex items-center gap-1.5">
+                  {displayCertificates.map((item, i) => (
+                    <button
+                      key={item._id || i}
+                      type="button"
+                      onClick={() => jump(i)}
+                      aria-label={`Show certificate ${i + 1}`}
+                      aria-current={i === index}
+                      className={`h-1.5 rounded-full transition-all duration-300 ${i === index ? "w-6 bg-primary" : "w-1.5 bg-border-strong hover:bg-muted"}`}
+                    />
+                  ))}
+                </div>
+
+                <div className="flex items-center gap-2">
+                  <button
+                    type="button"
+                    onClick={() => go(-1)}
+                    aria-label="Previous certificate"
+                    className="h-10 w-10 rounded-lg border border-border inline-flex items-center justify-center text-primary transition-colors hover:bg-surface"
+                  >
+                    <ChevronLeft size={18} aria-hidden="true" />
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => go(1)}
+                    aria-label="Next certificate"
+                    className="h-10 w-10 rounded-lg border border-border inline-flex items-center justify-center text-primary transition-colors hover:bg-surface"
+                  >
+                    <ChevronRight size={18} aria-hidden="true" />
+                  </button>
+                </div>
               </div>
-            </motion.article>
-          ))}
-        </div>
+            )}
+          </div>
+        )}
       </Container>
     </section>
   );

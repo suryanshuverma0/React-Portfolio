@@ -587,7 +587,7 @@ if (!project) {
                       key={index}
 
                       className="
-                        rounded-2xl
+                        rounded-xl
 
                         border
                         border-border

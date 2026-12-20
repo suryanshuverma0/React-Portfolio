@@ -31,7 +31,7 @@ function ProjectGallery({
         className="
           overflow-hidden
 
-          rounded-3xl
+          rounded-xl
 
           border
           border-border
@@ -91,7 +91,7 @@ function ProjectGallery({
               className={`
                 overflow-hidden
 
-                rounded-2xl
+                rounded-xl
 
                 border
 

@@ -166,7 +166,7 @@ function CommentSection({ slug }) {
               onChange={handleChange}
               placeholder="Share your thoughts..."
               rows={4}
-              className="w-full p-5 rounded-3xl bg-surface border border-border outline-none resize-none transition focus:border-primary"
+              className="w-full p-5 rounded-xl bg-surface border border-border outline-none resize-none transition focus:border-primary"
             />
 
             <button

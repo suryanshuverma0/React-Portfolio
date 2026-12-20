@@ -11,6 +11,10 @@
       // A visitor's own toggle wins; otherwise the site default chosen in
       // admin → Appearance (cached by src/lib/appearance.js); else the OS.
       // The admin dashboard ignores the site default.
+      // JS runs, so React's splash takes over: hide the static summary
+      // (it stays in the HTML for crawlers that don't run JavaScript).
+      document.documentElement.classList.add("js");
+
       let theme = null;
       try {
         theme = localStorage.getItem("theme");
@@ -41,9 +45,11 @@
         min-height: 100%;
       }
 
-      /* Static summary for crawlers that don't run JavaScript. Its first
-         screen mirrors the loader (the name, centred) so visitors see no
-         flash before React replaces it. */
+      /* Static summary for crawlers that don't run JavaScript. Hidden
+         when JS runs so visitors only ever see React's splash. */
+      .js .prerender {
+        visibility: hidden;
+      }
       .prerender {
         font-family: "Geist", "Inter", ui-sans-serif, system-ui, sans-serif;
         color: #0a0a0a;
