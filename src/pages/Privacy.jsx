@@ -9,10 +9,10 @@ import SEO from "../components/common/SEO";
   Privacy policy. AdSense requires one on every site that shows its ads,
   and its EU consent message links here. Keep it in step with what the
   site actually does: lib/tracker.js, lib/ga.js, lib/adsense.js, the
-  contact form and blog comments.
+  contact form, blog comments and the AI chat widget.
 */
 
-const UPDATED = "December 6, 2026";
+const UPDATED = "December 20, 2026";
 const CONTACT_EMAIL = "suryanshuverma.dev@gmail.com";
 
 const Section = ({ title, children }) => (
@@ -69,6 +69,13 @@ function Privacy() {
             <strong>Contact form and blog comments.</strong> When you send a message or comment, the name, email address
             and text you enter are stored so they can be read and answered. Comment names and text are shown publicly;
             email addresses are never published.
+          </p>
+          <p>
+            <strong>AI chat assistant.</strong> If you use the chat bubble, your questions and the recent conversation
+            are sent to the AI provider that writes the answers (Google Gemini, OpenAI or Anthropic Claude). Conversations
+            may be stored with your approximate country, IP address and an anonymous visitor ID so the owner can review
+            them; they are deleted automatically after a set period (90 days by default). Don&apos;t share sensitive
+            personal information in the chat.
           </p>
         </Section>
 

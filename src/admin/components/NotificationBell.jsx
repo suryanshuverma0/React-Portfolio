@@ -9,6 +9,7 @@ import {
   Settings2,
   Building2,
   ShieldAlert,
+  Bot,
   Trash2,
   Check,
   Circle,
@@ -43,6 +44,7 @@ const ICONS = {
   company_visit: Building2,
   security: ShieldAlert,
   backup_failed: AlertTriangle,
+  chatbot: Bot,
   test: Bell,
 };
 
