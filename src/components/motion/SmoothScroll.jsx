@@ -1,6 +1,7 @@
 import { useEffect } from "react";
 
 import Lenis from "lenis";
+import { SCROLL_LOCK_EVENT, isScrollLocked } from "../../lib/scrollLock";
 
 /*
   Inertial wheel/trackpad scrolling for the homepage. Touch keeps native
@@ -24,7 +25,15 @@ function SmoothScroll() {
       prevent: (node) => node.closest?.("[data-lenis-prevent]") != null,
     });
 
-    return () => lenis.destroy();
+    // Pause while an overlay holds the scroll lock (see lib/scrollLock).
+    const sync = () => (isScrollLocked() ? lenis.stop() : lenis.start());
+    sync();
+    window.addEventListener(SCROLL_LOCK_EVENT, sync);
+
+    return () => {
+      window.removeEventListener(SCROLL_LOCK_EVENT, sync);
+      lenis.destroy();
+    };
   }, []);
 
   return null;

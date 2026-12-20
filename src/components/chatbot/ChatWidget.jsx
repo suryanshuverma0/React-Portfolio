@@ -4,6 +4,7 @@ import { Bot, Send, X } from "lucide-react";
 
 import { getChatbotPublic, sendChatMessage } from "../../services/public.chatbot.service";
 import { getVisitorId } from "../../lib/visitorId";
+import { lockScroll, unlockScroll } from "../../lib/scrollLock";
 
 /*
   Floating AI assistant for the public pages. Everything about it — on/off,
@@ -77,6 +78,13 @@ function ChatWidget() {
     const onKey = (e) => e.key === "Escape" && setOpen(false);
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
+  }, [open]);
+
+  // While the chat is open the page behind it stays put.
+  useEffect(() => {
+    if (!open) return undefined;
+    lockScroll();
+    return unlockScroll;
   }, [open]);
 
   if (!config) return null;
@@ -169,7 +177,7 @@ function ChatWidget() {
               </div>
             </header>
 
-            <div ref={listRef} className="flex-1 overflow-y-auto px-4 py-4 space-y-3" aria-live="polite">
+            <div ref={listRef} data-lenis-prevent className="flex-1 overflow-y-auto overscroll-contain px-4 py-4 space-y-3" aria-live="polite">
               <div className="max-w-[85%] rounded-xl rounded-bl-md bg-surface px-3.5 py-2.5 text-sm whitespace-pre-wrap">
                 {paused ? config.pausedMessage : config.greeting}
               </div>

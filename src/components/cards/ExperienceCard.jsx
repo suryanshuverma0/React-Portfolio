@@ -9,13 +9,17 @@ import { formatExperienceRange } from "../../lib/date";
   from the API (or labels in the fallback content) and are normalised to
   "Jan 2025 — Jun 2025".
 */
-function ExperienceCard({ experience, last = false }) {
+function ExperienceCard({ experience, last = false, timeline = true }) {
   const range = formatExperienceRange(experience);
 
   const technologies = experience.technologies || [];
 
   return (
-    <div className="relative grid grid-cols-[20px_1fr] md:grid-cols-[200px_28px_1fr] gap-x-4 md:gap-x-6">
+    <div
+      className={`relative grid gap-x-4 md:gap-x-6 ${
+        timeline ? "grid-cols-[20px_1fr] md:grid-cols-[200px_28px_1fr]" : "grid-cols-1 md:grid-cols-[200px_1fr]"
+      }`}
+    >
       {/* DATE RAIL (desktop) */}
 
       <div className="hidden md:block pt-7 text-right">
@@ -26,8 +30,9 @@ function ExperienceCard({ experience, last = false }) {
         {range.duration && <p className="text-eyebrow mt-2">{range.duration}</p>}
       </div>
 
-      {/* NODE + LINE */}
+      {/* NODE + LINE — only drawn when there is more than one role */}
 
+      {timeline && (
       <div aria-hidden="true" className="relative flex justify-center">
         <span
           className={`
@@ -61,6 +66,7 @@ function ExperienceCard({ experience, last = false }) {
           />
         </span>
       </div>
+      )}
 
       {/* PANEL */}
 
@@ -157,6 +163,7 @@ ExperienceCard.propTypes = {
     featured: PropTypes.bool,
   }).isRequired,
   last: PropTypes.bool,
+  timeline: PropTypes.bool,
 };
 
 export default ExperienceCard;

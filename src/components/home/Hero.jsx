@@ -176,7 +176,7 @@ function Hero() {
             initial={{ opacity: 0, scale: 0.96 }}
             animate={{ opacity: 1, scale: 1 }}
             transition={{ duration: 0.7, delay: 0.15, ease: EASE }}
-            className="relative order-first md:order-none w-44 sm:w-56 md:w-full"
+            className="relative order-first md:order-none mx-auto md:mx-0 w-44 sm:w-56 md:w-full"
           >
             {/* Hover: the frame lifts a few pixels and the photo zooms in slightly */}
             <motion.div
