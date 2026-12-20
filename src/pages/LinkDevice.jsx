@@ -48,9 +48,9 @@ function LinkDevice() {
       <motion.div
         initial={{ opacity: 0, y: 12 }}
         animate={{ opacity: 1, y: 0 }}
-        className="w-full max-w-sm rounded-3xl border border-border bg-card p-7 text-center shadow-xl"
+        className="w-full max-w-sm rounded-xl border border-border bg-card p-7 text-center shadow-xl"
       >
-        <div className="mx-auto mb-5 flex h-16 w-16 items-center justify-center rounded-2xl bg-surface">
+        <div className="mx-auto mb-5 flex h-16 w-16 items-center justify-center rounded-xl bg-surface">
           {state === "done" ? (
             <CheckCircle2 size={32} className="text-emerald-500" />
           ) : state === "error" || state === "missing" ? (
@@ -70,7 +70,7 @@ function LinkDevice() {
               type="button"
               onClick={signIn}
               disabled={state === "working"}
-              className="mt-6 inline-flex h-12 w-full items-center justify-center gap-2 rounded-2xl bg-primary font-medium text-background disabled:opacity-60"
+              className="mt-6 inline-flex h-12 w-full items-center justify-center gap-2 rounded-xl bg-primary font-medium text-background disabled:opacity-60"
             >
               {state === "working" ? <Loader2 size={18} className="animate-spin" /> : <Smartphone size={18} />}
               {state === "working" ? "Signing in…" : "Sign in"}
@@ -90,7 +90,7 @@ function LinkDevice() {
             <p className="text-small mt-2">
               {state === "missing" ? "Open this page by scanning the QR code under Admin → Devices on a signed-in screen." : error}
             </p>
-            <a href="/login" className="mt-6 inline-flex h-11 w-full items-center justify-center rounded-2xl border border-border text-small font-medium">
+            <a href="/login" className="mt-6 inline-flex h-11 w-full items-center justify-center rounded-xl border border-border text-small font-medium">
               Sign in with password instead
             </a>
           </>

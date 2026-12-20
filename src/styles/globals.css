@@ -88,7 +88,7 @@
   --heading-weight: 600;
   --heading-tracking: 1;
   --radius-scale: 1;
-  --btn-radius: 999px;
+  --btn-radius: calc(10px * var(--radius-scale));
   --site-accent: var(--color-primary);
   --btn-bg: var(--color-primary);
 }
@@ -305,7 +305,7 @@ body {
 }
 
 @utility rounded-control {
-  border-radius: calc(18px * var(--radius-scale));
+  border-radius: calc(10px * var(--radius-scale));
 }
 
 /* ========================================
@@ -316,7 +316,7 @@ body {
   @apply sm:p-4
     p-6;
 
-  border-radius: calc(1.5rem * var(--radius-scale));
+  border-radius: calc(12px * var(--radius-scale));
 
   background-color: var(--color-card);
 
@@ -330,17 +330,16 @@ body {
 ======================================== */
 
 @utility section {
-  @apply py-20
-    md:py-28;
+  @apply py-16
+    md:py-24;
 }
 
 
 
 /* ========================================
    PUBLIC SITE — EDITORIAL SYSTEM
-   Monochrome only: every accent is the
-   primary ink at a lower opacity, so both
-   themes stay strictly black and white.
+   Strictly black and white: highlights
+   use the primary ink or softer greys.
 ======================================== */
 
 ::selection {
@@ -368,11 +367,11 @@ body {
 /* SECTION HEADING */
 
 @utility text-section {
-  font-size: clamp(2.1rem, 5vw, 3.75rem);
+  font-size: clamp(1.85rem, 3.6vw, 2.75rem);
   font-family: var(--font-heading);
   font-weight: var(--heading-weight);
-  line-height: 1;
-  letter-spacing: calc(-0.05em * var(--heading-tracking));
+  line-height: 1.1;
+  letter-spacing: calc(-0.035em * var(--heading-tracking));
 }
 
 /* EYEBROW — mono, tracked, uppercase */
@@ -390,20 +389,20 @@ body {
 /* SERIF ACCENT — italic words inside headings */
 
 @utility text-accent {
-  font-family: var(--font-serif);
-  font-style: italic;
-  font-weight: 400;
-  letter-spacing: -0.02em;
-  /* Inherits unless a custom accent differs from the text colour */
-  color: var(--accent-ink, inherit);
+  /* Highlighted words in headings: same face, softer ink. */
+  font-family: inherit;
+  font-style: normal;
+  font-weight: inherit;
+  color: var(--color-secondary);
 }
+
 
 /* PANEL — the public card surface */
 
 @utility panel {
   position: relative;
 
-  border-radius: calc(28px * var(--radius-scale));
+  border-radius: calc(12px * var(--radius-scale));
 
   background-color: var(--color-card);
 
@@ -419,7 +418,9 @@ body {
   &:hover {
     border-color: var(--color-border-strong);
 
-    box-shadow: 0 30px 60px -30px rgba(0, 0, 0, 0.22);
+    box-shadow: 0 24px 50px -28px rgba(0, 0, 0, 0.28);
+
+    transform: translateY(-3px);
   }
 }
 
@@ -461,9 +462,9 @@ body {
   gap: 0.375rem;
 
   height: 28px;
-  padding: 0 11px;
+  padding: 0 10px;
 
-  border-radius: 999px;
+  border-radius: 6px;
 
   border: 1px solid var(--color-border);
 
@@ -670,18 +671,6 @@ html.lenis body {
 
 .lenis.lenis-stopped {
   overflow: hidden;
-}
-
-/* Custom cursor (desktop mice only) hides the native pointer; text fields
-   keep the caret. */
-
-html.has-custom-cursor,
-html.has-custom-cursor * {
-  cursor: none !important;
-}
-
-html.has-custom-cursor :is(input, textarea, select, [contenteditable="true"]) {
-  cursor: text !important;
 }
 
 /* Film grain — a static noise tile at a whisper of opacity. Takes the

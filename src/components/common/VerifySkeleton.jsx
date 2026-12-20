@@ -45,7 +45,7 @@ function VerifySkeleton() {
 
               w-full
 
-              rounded-3xl
+              rounded-xl
 
               bg-surface
 
@@ -60,7 +60,7 @@ function VerifySkeleton() {
               h-6
               w-3/4
 
-              rounded-2xl
+              rounded-xl
 
               bg-surface
 
@@ -116,7 +116,7 @@ function VerifySkeleton() {
                     h-8
                     w-32
 
-                    rounded-2xl
+                    rounded-xl
 
                     bg-surface
                   "
@@ -185,7 +185,7 @@ function VerifySkeleton() {
                       className="
                         h-14
 
-                        rounded-2xl
+                        rounded-xl
 
                         bg-surface
                       "
@@ -256,7 +256,7 @@ function VerifySkeleton() {
                       className="
                         h-12
 
-                        rounded-2xl
+                        rounded-xl
 
                         bg-surface
                       "
@@ -279,4 +279,4 @@ function VerifySkeleton() {
   );
 }
 
-export default VerifySkeleton;
+export default VerifySkeleton;

@@ -35,7 +35,6 @@ function Services() {
               What I can help <span className="text-accent">build.</span>
             </>
           }
-          description="Focused on scalable backend systems, modern web applications, blockchain integrations, and production-oriented software solutions."
         />
 
         {/* Editorial index — one row per service */}
@@ -84,7 +83,7 @@ function Services() {
 
                   -z-10
 
-                  rounded-3xl
+                  rounded-xl
 
                   bg-surface
 
@@ -104,7 +103,7 @@ function Services() {
               <div>
                 {item.category && <p className="text-eyebrow mb-3">{item.category}</p>}
 
-                <h3 className="text-[22px] md:text-[28px] font-semibold leading-[1.1] tracking-[-0.035em] text-balance">
+                <h3 className="text-[18px] md:text-[20px] font-semibold leading-[1.1] tracking-[-0.035em] text-balance">
                   {item.title}
                 </h3>
               </div>

@@ -37,7 +37,7 @@ function ThemeToggle({ round = false }) {
       onClick={toggleTheme}
       aria-label="Toggle Theme"
       className={`
-        ${round ? "h-10 w-10 rounded-full hover:bg-surface!" : "glass h-control w-11 rounded-control"}
+        ${round ? "h-10 w-10 rounded-lg hover:bg-surface!" : "glass h-control w-11 rounded-control"}
 
         relative
 

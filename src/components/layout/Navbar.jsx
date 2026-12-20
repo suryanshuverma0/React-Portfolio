@@ -10,10 +10,6 @@ import Container from "../ui/Container";
 
 import ThemeToggle from "../ui/ThemeToggle";
 
-import Wordmark from "../ui/Wordmark";
-
-import Magnetic from "../motion/Magnetic";
-
 import NavItem from "./NavItem";
 
 import { navbarContent } from "../content/navbarContent";
@@ -159,20 +155,23 @@ function Navbar() {
           className={`
             relative
 
+            mx-auto
+
             flex
             items-center
             justify-between
+            lg:justify-center
 
-            gap-3
+            gap-2
 
             h-14
-            md:h-[60px]
 
-            pl-4
-            pr-2
-            md:pl-5
+            w-full
+            lg:w-fit
 
-            rounded-full
+            px-2
+
+            rounded-xl
 
             border
 
@@ -184,15 +183,15 @@ function Navbar() {
 
             ${
               scrolled || mobileOpen
-                ? "bg-background/80 border-border shadow-[0_12px_40px_-12px_rgba(0,0,0,0.18)]"
-                : "bg-background/40 border-transparent"
+                ? "bg-background/85 border-border shadow-[0_8px_30px_-12px_rgba(0,0,0,0.15)]"
+                : "bg-background/60 border-border/60"
             }
           `}
         >
           {/* PROGRESS */}
 
           {!onRoutedPage && (
-            <span aria-hidden="true" className="absolute inset-x-6 bottom-0 h-px overflow-hidden">
+            <span aria-hidden="true" className="absolute inset-x-3 bottom-0 h-px overflow-hidden">
               <motion.span
                 style={{ scaleX: progress, opacity: progressOpacity }}
                 className="block h-full origin-left bg-primary/60"
@@ -200,15 +199,11 @@ function Navbar() {
             </span>
           )}
 
-          {/* LOGO */}
+          {/* MOBILE: section label on the left */}
 
-          <PageLink
-            {...(onRoutedPage ? { to: "/" } : { href: "#home" })}
-            aria-label="Suryanshu Verma — home"
-            className="shrink-0 min-w-0"
-          >
-            <Wordmark />
-          </PageLink>
+          <span className="lg:hidden pl-2 text-[14px] font-medium tracking-tight text-primary">
+            {activeSection && activeSection !== "Home" ? activeSection : "Menu"}
+          </span>
 
           {/* DESKTOP NAV */}
 
@@ -224,18 +219,16 @@ function Navbar() {
 
           {/* ACTIONS */}
 
-          <div className="flex items-center gap-1.5 shrink-0">
+          <div className="flex items-center gap-1.5 shrink-0 lg:pl-2 lg:ml-1 lg:border-l lg:border-border">
             <ThemeToggle round />
 
-            <Magnetic strength={0.25} className="hidden sm:inline-flex">
-              <PageLink
-                {...pageHref("#contact")}
-                className="btn btn-primary h-10! px-4! text-[13.5px]!"
-              >
-                Let&apos;s talk
-                <ArrowUpRight size={14} aria-hidden="true" />
-              </PageLink>
-            </Magnetic>
+            <PageLink
+              {...pageHref("#contact")}
+              className="btn btn-primary hidden sm:inline-flex h-10! px-4! text-[13.5px]! rounded-lg!"
+            >
+              Let&apos;s talk
+              <ArrowUpRight size={14} aria-hidden="true" />
+            </PageLink>
 
             <button
               type="button"
@@ -248,7 +241,7 @@ function Navbar() {
                 h-10
                 w-10
 
-                rounded-full
+                rounded-lg
 
                 flex
                 items-center
@@ -284,7 +277,7 @@ function Navbar() {
 
                   overflow-y-auto
 
-                  rounded-[calc(28px*var(--radius-scale))]
+                  rounded-xl
 
                   border
                   border-border
@@ -301,11 +294,10 @@ function Navbar() {
                 "
               >
                 <nav aria-label="Mobile" className="flex flex-col">
-                  {navItems.map((item, index) => (
+                  {navItems.map((item) => (
                     <NavItem
                       key={item.label}
                       item={item}
-                      index={index}
                       mobile
                       active={activeSection === item.label}
                       onClick={() => setMobileOpen(false)}

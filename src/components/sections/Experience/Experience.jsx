@@ -38,7 +38,6 @@ function Experience() {
               <span className="text-accent">engineering work.</span>
             </>
           }
-          description="Hands-on work focused on backend systems, scalable applications, and blockchain development."
         />
 
         <ol>

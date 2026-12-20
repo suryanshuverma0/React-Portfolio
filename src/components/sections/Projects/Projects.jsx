@@ -8,7 +8,7 @@ import ProjectCard from "./ProjectCard";
 import { projectsContent } from "../../content/projectsContent";
 import { getPublicProjects } from "../../../services/public.projects.service";
 
-const INITIAL = 6;
+const INITIAL = 3;
 
 function Projects() {
   const [projects, setProjects] = useState([]);
@@ -32,8 +32,6 @@ function Projects() {
   const filtered = category === "All" ? displayProjects : displayProjects.filter((p) => p.category === category);
   const shown = expanded ? filtered : filtered.slice(0, INITIAL);
 
-  // First featured project (in the admin-defined order) gets the wide card.
-  const leadSlug = category === "All" ? displayProjects.find((project) => project.featured)?.slug : null;
 
   return (
     <section id="projects" className="section">
@@ -47,12 +45,11 @@ function Projects() {
               <span className="text-accent">engineering projects.</span>
             </>
           }
-          description="A collection of blockchain systems, AI applications, MERN platforms, and production-oriented software projects focused on scalability, architecture, and real-world problem solving."
         />
 
         {categories.length > 1 && (
           <LayoutGroup id="project-filter">
-            <div role="tablist" aria-label="Filter projects by category" className="-mx-1 mb-8 flex gap-1.5 overflow-x-auto px-1 pb-1 [scrollbar-width:none]">
+            <div role="tablist" aria-label="Filter projects by category" className="mb-8 flex w-fit max-w-full gap-1 overflow-x-auto rounded-xl border border-border bg-surface/60 p-1 [scrollbar-width:none]">
               {["All", ...categories].map((c) => {
                 const active = c === category;
                 const count = c === "All" ? displayProjects.length : displayProjects.filter((p) => p.category === c).length;
@@ -66,9 +63,9 @@ function Projects() {
                       setCategory(c);
                       setExpanded(false);
                     }}
-                    className={`relative shrink-0 rounded-full border px-4 py-2 text-[13px] transition-colors ${active ? "border-transparent text-background" : "border-border text-secondary hover:text-primary"}`}
+                    className={`relative shrink-0 rounded-lg px-3.5 py-1.5 text-[13px] font-medium transition-colors ${active ? "text-background" : "text-secondary hover:text-primary"}`}
                   >
-                    {active && <motion.span layoutId="project-filter-pill" className="absolute inset-0 rounded-full bg-primary" transition={{ type: "spring", stiffness: 420, damping: 34 }} />}
+                    {active && <motion.span layoutId="project-filter-pill" className="absolute inset-0 rounded-lg bg-primary" transition={{ type: "spring", stiffness: 420, damping: 34 }} />}
                     <span className="relative">
                       {c} <span className={active ? "opacity-70" : "text-muted"}>{count}</span>
                     </span>
@@ -79,7 +76,7 @@ function Projects() {
           </LayoutGroup>
         )}
 
-        <motion.div layout className="grid grid-cols-1 gap-5 md:gap-6 lg:grid-cols-2">
+        <motion.div layout className="grid grid-cols-1 gap-4 sm:grid-cols-2 md:grid-cols-3 lg:gap-5">
           <AnimatePresence mode="popLayout" initial={false}>
             {shown.map((project, index) => (
               <motion.div
@@ -89,16 +86,15 @@ function Projects() {
                 animate={{ opacity: 1, scale: 1 }}
                 exit={{ opacity: 0, scale: 0.97 }}
                 transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
-                className={project.slug === leadSlug ? "lg:col-span-2" : ""}
               >
-                <ProjectCard project={project} index={index} lead={project.slug === leadSlug} />
+                <ProjectCard project={project} index={index} />
               </motion.div>
             ))}
           </AnimatePresence>
         </motion.div>
 
         {filtered.length > INITIAL && (
-          <div className="mt-10 flex justify-center">
+          <div className="mt-8 flex justify-center">
             <button type="button" onClick={() => setExpanded((x) => !x)} className="btn btn-outline">
               {expanded ? "Show fewer" : `Show all ${filtered.length} projects`}
               <ChevronDown size={16} className={`transition-transform ${expanded ? "rotate-180" : ""}`} aria-hidden="true" />

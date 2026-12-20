@@ -641,7 +641,7 @@ function InfoItem({
 
       <div
         className="
-          rounded-2xl
+          rounded-xl
 
           border
           border-border

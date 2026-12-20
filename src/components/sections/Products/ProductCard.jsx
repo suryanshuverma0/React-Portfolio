@@ -1,5 +1,5 @@
-import { useRef, useState } from "react";
-import { motion, useReducedMotion } from "framer-motion";
+import { useState } from "react";
+import { motion } from "framer-motion";
 import { ArrowUpRight, Star, Globe, Smartphone } from "lucide-react";
 import { FaGithub } from "react-icons/fa";
 
@@ -10,8 +10,7 @@ import { screenshotUrl, useReadyImage } from "./productMedia";
    frame: websites in a browser window with a
    real screenshot of their homepage (taken
    on the fly — nothing uploaded), apps in a
-   phone. Tilts gently in 3D under the
-   pointer.
+   phone.
 ========================================= */
 
 
@@ -29,7 +28,7 @@ function BrowserFrame({ product }) {
   const [imageFailed, setImageFailed] = useState(false);
   const src = live || (!imageFailed && product.image) || "";
   return (
-    <div className="overflow-hidden rounded-2xl border border-border bg-background shadow-[0_30px_60px_-30px_rgba(0,0,0,0.45)]">
+    <div className="overflow-hidden rounded-xl border border-border bg-background shadow-[0_30px_60px_-30px_rgba(0,0,0,0.45)]">
       <div className="flex items-center gap-2 border-b border-border bg-surface/80 px-3 py-2">
         <span className="flex gap-1.5" aria-hidden>
           <span className="h-2.5 w-2.5 rounded-full bg-[#ff5f57]" />
@@ -50,7 +49,7 @@ function BrowserFrame({ product }) {
           />
         ) : (
           <div className="flex h-full items-center justify-center" style={{ background: product.accent || undefined }}>
-            {product.icon && <img src={product.icon} alt="" className="h-16 w-16 rounded-2xl" />}
+            {product.icon && <img src={product.icon} alt="" className="h-16 w-16 rounded-xl" />}
           </div>
         )}
       </div>
@@ -81,36 +80,22 @@ function PhoneFrame({ product }) {
 }
 
 function ProductCard({ product, index = 0 }) {
-  const ref = useRef(null);
-  const reduce = useReducedMotion();
-  const [tilt, setTilt] = useState({ x: 0, y: 0 });
   const mobile = product.kind === "mobile";
   const site = product.url || product.links?.website;
   const primaryHref = site || product.links?.playStore || product.links?.appStore || product.links?.github;
 
-  const onMove = (e) => {
-    if (reduce || !ref.current) return;
-    const r = ref.current.getBoundingClientRect();
-    setTilt({ x: ((e.clientY - r.top) / r.height - 0.5) * -6, y: ((e.clientX - r.left) / r.width - 0.5) * 8 });
-  };
-
   return (
     <motion.article
-      ref={ref}
       initial={{ opacity: 0, y: 24 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: "-60px" }}
       transition={{ duration: 0.6, delay: (index % 3) * 0.08, ease: [0.22, 1, 0.36, 1] }}
-      onMouseMove={onMove}
-      onMouseLeave={() => setTilt({ x: 0, y: 0 })}
-      style={{ perspective: 1200 }}
       className="group"
     >
       <div
-        className="panel panel-hover flex h-full flex-col gap-6 p-5 transition-transform duration-300 ease-out sm:p-6"
-        style={{ transform: `rotateX(${tilt.x}deg) rotateY(${tilt.y}deg)`, transformStyle: "preserve-3d" }}
+        className="panel panel-hover flex h-full flex-col gap-6 p-5 sm:p-6"
       >
-        <div className="relative" style={{ transform: "translateZ(30px)" }}>
+        <div className="relative">
           {mobile ? <PhoneFrame product={product} /> : <BrowserFrame product={product} />}
         </div>
 
@@ -122,7 +107,7 @@ function ProductCard({ product, index = 0 }) {
                 <h3 className="text-[22px] font-semibold leading-tight tracking-tight">{product.name}</h3>
                 {product.status && (
                   <span className="inline-flex items-center gap-1.5 rounded-full border border-border px-2 py-0.5 text-[11px] text-secondary">
-                    <span className={`h-1.5 w-1.5 rounded-full ${/live|launched/i.test(product.status) ? "bg-emerald-500" : "bg-amber-500"}`} />
+                    <span className={`h-1.5 w-1.5 rounded-full ${/live|launched/i.test(product.status) ? "bg-primary" : "bg-muted"}`} />
                     {product.status}
                   </span>
                 )}

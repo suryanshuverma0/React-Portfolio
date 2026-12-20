@@ -16,7 +16,7 @@ function SkeletonCard() {
         className="
           aspect-16/10
 
-          rounded-2xl
+          rounded-xl
 
           bg-surface
 
@@ -90,7 +90,7 @@ function SkeletonCard() {
             h-9
             w-20
 
-            rounded-2xl
+            rounded-xl
 
             bg-surface
           "
@@ -101,7 +101,7 @@ function SkeletonCard() {
             h-9
             w-24
 
-            rounded-2xl
+            rounded-xl
 
             bg-surface
           "

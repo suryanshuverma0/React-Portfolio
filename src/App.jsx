@@ -77,6 +77,7 @@ const loadBlogPost = () => import("./pages/BlogPost");
 
 const ProjectDetails = lazy(loadProjectDetails);
 const Blog = lazy(loadBlog);
+const ResearchDetails = lazy(() => import("./pages/ResearchDetails"));
 const BlogPost = lazy(loadBlogPost);
 const NotFound = lazy(() => import("./pages/NotFound"));
 const Privacy = lazy(() => import("./pages/Privacy"));
@@ -206,6 +207,16 @@ function App() {
                   <PublicGate maintenanceMode={maintenanceMode}>
                     <PageTransition>
                       <ProjectDetails />
+                    </PageTransition>
+                  </PublicGate>
+                }
+              />
+              <Route
+                path="/research/:slug"
+                element={
+                  <PublicGate maintenanceMode={maintenanceMode}>
+                    <PageTransition>
+                      <ResearchDetails />
                     </PageTransition>
                   </PublicGate>
                 }

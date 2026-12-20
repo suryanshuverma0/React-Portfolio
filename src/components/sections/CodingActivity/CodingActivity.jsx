@@ -1,11 +1,9 @@
 import { useEffect, useState } from "react";
 import { motion } from "framer-motion";
-import { FolderGit2, Star, Users, Trophy, ExternalLink } from "lucide-react";
+import { ArrowUpRight, FolderGit2, Star } from "lucide-react";
 
 import Container from "../../ui/Container";
 import SectionTitle from "../../ui/SectionTitle";
-import { trackPointer } from "../../../lib/pointer";
-
 import { getIntegrationsStatus } from "../../../services/public.integrations.service";
 
 /* ========================================
@@ -21,167 +19,124 @@ const DIFFICULTY_OPACITY = {
   Hard: 1,
 };
 
-function StatPill({ icon: Icon, label, value }) {
+function CardHeader({ title, href, label }) {
   return (
-    <div className="flex items-center gap-2 rounded-full border border-border bg-background px-4 py-2">
-      <Icon size={15} className="text-muted shrink-0" />
-      <span className="text-label tabular-nums">{value}</span>
-      <span className="text-muted text-sm">{label}</span>
+    <div className="flex items-center justify-between gap-3 border-b border-border px-5 py-3.5">
+      <h3 className="inline-flex items-center gap-2 text-[14px] font-semibold text-primary">
+        {title}
+        <span className="inline-flex items-center gap-1 text-[11px] font-medium text-muted">
+          <span className="h-1.5 w-1.5 rounded-full bg-primary animate-pulse" aria-hidden="true" />
+          Live
+        </span>
+      </h3>
+      <a
+        href={href}
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label={label}
+        className="inline-flex items-center gap-1 text-[13px] font-medium text-secondary transition-colors hover:text-primary"
+      >
+        Profile
+        <ArrowUpRight size={14} aria-hidden="true" />
+      </a>
     </div>
   );
 }
 
+function Stat({ value, label }) {
+  return (
+    <div className="flex flex-col bg-card px-4 py-3">
+      <span className="text-[20px] font-semibold leading-none tracking-[-0.02em] tabular-nums text-primary">{value ?? 0}</span>
+      <span className="mt-1.5 text-[12px] text-muted">{label}</span>
+    </div>
+  );
+}
+
+const cardMotion = (delay = 0) => ({
+  initial: { opacity: 0, y: 16 },
+  whileInView: { opacity: 1, y: 0 },
+  viewport: { once: true, margin: "-60px" },
+  transition: { duration: 0.45, delay, ease: [0.22, 1, 0.36, 1] },
+});
+
 function GitHubCard({ data }) {
   return (
-    <motion.div
-      initial={{ opacity: 0, y: 20 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true }}
-      transition={{ duration: 0.4 }}
-      onMouseMove={trackPointer}
-      className="panel panel-hover spotlight h-full p-5 sm:p-7 flex flex-col"
-    >
-      <div className="flex items-center justify-between gap-2 mb-6">
-        <h3 className="text-eyebrow text-primary!">GitHub</h3>
-        <span className="text-eyebrow">Live</span>
-      </div>
+    <motion.div {...cardMotion()} className="panel flex h-full flex-col overflow-hidden">
+      <CardHeader title="GitHub" href={data.profileUrl} label="Open GitHub profile" />
 
-      <div className="flex items-center gap-4 mb-6">
-        {data.avatarUrl && (
-          <img
-            src={data.avatarUrl}
-            alt={data.username}
-            loading="lazy"
-            className="h-14 w-14 rounded-full border border-border object-cover grayscale"
-          />
-        )}
-
-        <div className="min-w-0">
-          <p className="text-label truncate">{data.name || data.username}</p>
-          {data.bio && <p className="text-small truncate mt-0.5">{data.bio}</p>}
-        </div>
-      </div>
-
-      <div className="flex flex-wrap gap-3 mb-6">
-        <StatPill icon={FolderGit2} label="repos" value={data.publicRepos} />
-        <StatPill icon={Users} label="followers" value={data.followers} />
-        <StatPill icon={Star} label="stars" value={data.totalStars} />
+      <div className="grid grid-cols-3 gap-px border-b border-border bg-border">
+        <Stat value={data.publicRepos} label="Repositories" />
+        <Stat value={data.followers} label="Followers" />
+        <Stat value={data.totalStars} label="Stars" />
       </div>
 
       {data.topRepos?.length > 0 && (
-        <div className="space-y-3 mb-6 flex-1">
-          {data.topRepos.slice(0, 4).map((repo) => (
-            <a
-              key={repo.name}
-              href={repo.url}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="flex items-center justify-between gap-3 rounded-2xl border border-border bg-background px-4 py-3 transition-colors hover:border-primary"
-            >
-              <div className="min-w-0">
-                <p className="text-label truncate">{repo.name}</p>
-                {repo.language && (
-                  <p className="text-muted text-xs mt-0.5">{repo.language}</p>
-                )}
-              </div>
-
-              <span className="text-muted text-xs inline-flex items-center gap-1 shrink-0">
-                <Star size={12} />
-                {repo.stars}
-              </span>
-            </a>
+        <ul className="flex-1 divide-y divide-border">
+          {data.topRepos.slice(0, 3).map((repo) => (
+            <li key={repo.name}>
+              <a
+                href={repo.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="group flex items-center gap-3 px-5 py-3 transition-colors hover:bg-surface/70"
+              >
+                <FolderGit2 size={15} className="shrink-0 text-muted" aria-hidden="true" />
+                <span className="min-w-0 flex-1 truncate text-[14px] font-medium text-primary">{repo.name}</span>
+                {repo.language && <span className="hidden sm:inline text-[12px] text-muted">{repo.language}</span>}
+                <span className="inline-flex items-center gap-1 text-[12px] tabular-nums text-muted">
+                  <Star size={12} aria-hidden="true" />
+                  {repo.stars}
+                </span>
+              </a>
+            </li>
           ))}
-        </div>
+        </ul>
       )}
-
-      <a
-        href={data.profileUrl}
-        target="_blank"
-        rel="noopener noreferrer"
-        className="mt-auto btn btn-primary w-full"
-      >
-        View GitHub
-        <ExternalLink size={15} />
-      </a>
     </motion.div>
   );
 }
 
 function LeetCodeCard({ data }) {
   const breakdown = [
-    { label: "Easy", count: data.easySolved },
-    { label: "Medium", count: data.mediumSolved },
-    { label: "Hard", count: data.hardSolved },
+    { label: "Easy", count: data.easySolved || 0 },
+    { label: "Medium", count: data.mediumSolved || 0 },
+    { label: "Hard", count: data.hardSolved || 0 },
   ];
-
-  const max = Math.max(...breakdown.map((d) => d.count), 1);
+  const total = data.totalSolved || breakdown.reduce((sum, item) => sum + item.count, 0);
 
   return (
-    <motion.div
-      initial={{ opacity: 0, y: 20 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true }}
-      transition={{ duration: 0.4, delay: 0.08 }}
-      onMouseMove={trackPointer}
-      className="panel panel-hover spotlight h-full p-5 sm:p-7 flex flex-col"
-    >
-      <div className="flex items-center justify-between gap-2 mb-6">
-        <h3 className="text-eyebrow text-primary!">LeetCode</h3>
-        <span className="text-eyebrow">Live</span>
+    <motion.div {...cardMotion(0.06)} className="panel flex h-full flex-col overflow-hidden">
+      <CardHeader title="LeetCode" href={data.profileUrl} label="Open LeetCode profile" />
+
+      <div className="grid grid-cols-2 gap-px border-b border-border bg-border">
+        <Stat value={total} label="Problems solved" />
+        <Stat value={data.ranking ? data.ranking.toLocaleString() : "—"} label="Global rank" />
       </div>
 
-      <div className="flex items-center gap-4 mb-6">
-        {data.avatarUrl && (
-          <img
-            src={data.avatarUrl}
-            alt={data.username}
-            loading="lazy"
-            className="h-14 w-14 rounded-full border border-border object-cover grayscale"
-          />
-        )}
-
-        <div className="min-w-0">
-          <p className="text-label">{data.totalSolved} problems solved</p>
-          {data.ranking && (
-            <p className="text-small mt-0.5 inline-flex items-center gap-1.5">
-              <Trophy size={13} className="text-muted" />
-              Rank {data.ranking.toLocaleString()}
-            </p>
+      <div className="flex flex-1 flex-col justify-center gap-4 px-5 py-5">
+        {/* One stacked bar for the split, then the counts */}
+        <div className="flex h-2 overflow-hidden rounded-full bg-surface" aria-hidden="true">
+          {breakdown.map((item) =>
+            item.count > 0 ? (
+              <span
+                key={item.label}
+                className="h-full bg-primary first:rounded-l-full last:rounded-r-full"
+                style={{ width: `${(item.count / Math.max(total, 1)) * 100}%`, opacity: DIFFICULTY_OPACITY[item.label] }}
+              />
+            ) : null
           )}
         </div>
-      </div>
 
-      <div className="space-y-3 mb-6 flex-1">
-        {breakdown.map((item) => (
-          <div key={item.label} className="space-y-1.5">
-            <div className="flex items-center justify-between text-small">
-              <span>{item.label}</span>
-              <span className="text-muted tabular-nums">{item.count}</span>
+        <dl className="grid grid-cols-3 gap-3">
+          {breakdown.map((item) => (
+            <div key={item.label} className="flex items-center gap-2">
+              <span className="h-2 w-2 rounded-full bg-primary" style={{ opacity: DIFFICULTY_OPACITY[item.label] }} aria-hidden="true" />
+              <dt className="text-[13px] text-secondary">{item.label}</dt>
+              <dd className="ml-auto text-[13px] font-semibold tabular-nums text-primary">{item.count}</dd>
             </div>
-
-            <div className="h-1.5 rounded-full bg-surface overflow-hidden">
-              <div
-                className="h-full rounded-full"
-                style={{
-                  width: `${Math.max((item.count / max) * 100, 3)}%`,
-                  backgroundColor: "var(--color-primary)",
-                  opacity: DIFFICULTY_OPACITY[item.label],
-                }}
-              />
-            </div>
-          </div>
-        ))}
+          ))}
+        </dl>
       </div>
-
-      <a
-        href={data.profileUrl}
-        target="_blank"
-        rel="noopener noreferrer"
-        className="mt-auto btn btn-primary w-full"
-      >
-        View LeetCode
-        <ExternalLink size={15} />
-      </a>
     </motion.div>
   );
 }
@@ -220,10 +175,9 @@ function CodingActivity() {
               Live from GitHub <span className="text-accent">and LeetCode.</span>
             </>
           }
-          description="Real-time snapshots of what I'm building and the problems I'm solving — pulled directly from my public profiles."
         />
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+        <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
           {status.github && <GitHubCard data={status.github} />}
           {status.leetcode && <LeetCodeCard data={status.leetcode} />}
         </div>

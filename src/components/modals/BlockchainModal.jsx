@@ -99,7 +99,7 @@ function BlockchainModal({
 
             overflow-hidden
 
-            rounded-3xl
+            rounded-xl
 
             border
             border-border
@@ -191,7 +191,7 @@ function BlockchainModal({
                 h-14
                 w-14
 
-                rounded-2xl
+                rounded-xl
 
                 bg-emerald-500/10
 
@@ -250,7 +250,7 @@ function BlockchainModal({
 
             <div
               className="
-                rounded-2xl
+                rounded-xl
 
                 bg-white
 
@@ -287,7 +287,7 @@ function BlockchainModal({
               className="
                 w-full
 
-                rounded-2xl
+                rounded-xl
 
                 border
                 border-border

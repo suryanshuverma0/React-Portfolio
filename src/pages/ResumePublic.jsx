@@ -132,7 +132,7 @@ function ResumePublic() {
           <AnimatePresence>
             {qrOpen && (
               <motion.div className="fixed inset-0 z-40 flex items-center justify-center bg-black/50 p-6 backdrop-blur-sm" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onClick={() => setQrOpen(false)}>
-                <motion.div initial={{ scale: 0.94, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} exit={{ scale: 0.94, opacity: 0 }} onClick={(e) => e.stopPropagation()} className="relative w-full max-w-xs rounded-3xl bg-white p-6 text-center text-neutral-900 shadow-2xl">
+                <motion.div initial={{ scale: 0.94, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} exit={{ scale: 0.94, opacity: 0 }} onClick={(e) => e.stopPropagation()} className="relative w-full max-w-xs rounded-xl bg-white p-6 text-center text-neutral-900 shadow-2xl">
                   <button type="button" onClick={() => setQrOpen(false)} className="absolute right-3 top-3 rounded-full p-1.5 hover:bg-neutral-100" aria-label="Close">
                     <X size={16} />
                   </button>

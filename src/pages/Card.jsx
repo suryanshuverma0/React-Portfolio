@@ -17,11 +17,11 @@ function CardSkeleton() {
       <div className="mx-auto h-28 w-28 rounded-full bg-surface" />
       <div className="mx-auto h-7 w-48 rounded bg-surface" />
       <div className="mx-auto h-4 w-36 rounded bg-surface" />
-      <div className="h-14 rounded-2xl bg-surface" />
+      <div className="h-14 rounded-xl bg-surface" />
       <div className="grid grid-cols-3 gap-3">
-        <div className="h-16 rounded-2xl bg-surface" />
-        <div className="h-16 rounded-2xl bg-surface" />
-        <div className="h-16 rounded-2xl bg-surface" />
+        <div className="h-16 rounded-xl bg-surface" />
+        <div className="h-16 rounded-xl bg-surface" />
+        <div className="h-16 rounded-xl bg-surface" />
       </div>
     </div>
   );

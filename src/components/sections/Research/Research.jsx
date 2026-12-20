@@ -19,7 +19,6 @@ function Research() {
               <span className="text-accent">working systems.</span>
             </>
           }
-          description="Research on blockchain system design, backed by implementations that are deployed and measured — on a local network and a public testnet."
         />
 
         <div className="flex flex-col gap-10">

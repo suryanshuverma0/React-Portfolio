@@ -1084,7 +1084,6 @@ function Appearance({ initialTab = "theme" }) {
                   <div className="card divide-y divide-border">
                     <h3 className="text-title pb-3">Effects</h3>
                     <Toggle label="Film grain" hint="Subtle texture over the page" checked={draft.effects.grain} onChange={(v) => setEffect("grain", v)} />
-                    <Toggle label="Custom cursor" hint="Follows the pointer on desktop" checked={draft.effects.cursor} onChange={(v) => setEffect("cursor", v)} />
                     <Toggle label="Smooth scrolling" hint="Inertia scrolling on the homepage" checked={draft.effects.smoothScroll} onChange={(v) => setEffect("smoothScroll", v)} />
                     <Toggle label="Section numbers" hint="The 01, 02… before each section heading" checked={draft.effects.sectionNumbers} onChange={(v) => setEffect("sectionNumbers", v)} />
                   </div>

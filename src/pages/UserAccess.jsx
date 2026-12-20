@@ -52,7 +52,7 @@ function UserAccess() {
       "
     >
       <div className="space-y-6">
-        <div className="rounded-2xl border border-border bg-surface p-5 space-y-3">
+        <div className="rounded-xl border border-border bg-surface p-5 space-y-3">
           <div className="flex items-center justify-between gap-4">
             <span className="text-small text-muted">Signed in as</span>
 
