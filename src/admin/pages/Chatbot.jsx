@@ -9,7 +9,8 @@ import AdminSelect from "../components/form/AdminSelect";
 import SkeletonCard from "../../components/common/SkeletonCard";
 import ChatbotOverview from "../components/chatbot/ChatbotOverview";
 import ChatbotConversations from "../components/chatbot/ChatbotConversations";
-import { PROVIDERS, PROVIDER_KEYS, SECTIONS, usd, apiError } from "../components/chatbot/chatbotMeta";
+import ChatbotNotes from "../components/chatbot/ChatbotNotes";
+import { PROVIDERS, PROVIDER_KEYS, SECTIONS, NOTE_LIMITS, usd, apiError } from "../components/chatbot/chatbotMeta";
 import {
   getChatbotConfig,
   updateChatbotConfig,
@@ -48,6 +49,10 @@ const toPayload = (c) => ({
   suggestedQuestions: c.suggestedQuestions.map((q) => q.trim()).filter(Boolean),
   instructions: c.instructions.trim(),
   customKnowledge: c.customKnowledge.trim(),
+  // Only sent once the backend returns notes (older backends reject unknown fields).
+  ...(Array.isArray(c.notes)
+    ? { notes: c.notes.map((n) => ({ title: n.title.trim(), body: n.body.trim(), enabled: n.enabled })) }
+    : {}),
   sections: c.sections,
   pausedMessage: c.pausedMessage.trim(),
   position: c.position,
@@ -62,6 +67,12 @@ const problemWith = (c) => {
     if (!(Number(c.providers[p].inputPrice) >= 0) || !(Number(c.providers[p].outputPrice) >= 0)) return `${PROVIDERS[p].label}: prices must be 0 or more`;
   }
   if (!c.botName.trim()) return "Give the bot a name";
+  if (Array.isArray(c.notes)) {
+    const untitled = c.notes.findIndex((n) => !n.title.trim());
+    if (untitled !== -1) return `Personal notes: give note ${untitled + 1} a title, or delete it`;
+    if (c.notes.reduce((sum, n) => sum + n.body.trim().length, 0) > NOTE_LIMITS.total)
+      return `Personal notes can total at most ${NOTE_LIMITS.total.toLocaleString()} characters`;
+  }
   if (!c.pausedMessage.trim()) return "Write the message visitors see while the bot is paused";
   if (c.enabled && !c.providers[c.provider].hasKey) return `Save a ${PROVIDERS[c.provider].label} API key before turning the chatbot on`;
   return null;
@@ -480,7 +491,7 @@ function Chatbot() {
               ))}
             </div>
             <AdminTextarea
-              label={`Extra notes (${draft.customKnowledge.length.toLocaleString()} / 20,000)`}
+              label={`Other notes, free text (${draft.customKnowledge.length.toLocaleString()} / 20,000)`}
               value={draft.customKnowledge}
               maxLength={20000}
               onChange={(e) => set({ customKnowledge: e.target.value })}
@@ -510,6 +521,15 @@ function Chatbot() {
               </div>
             )}
           </Section>
+
+          {Array.isArray(draft.notes) && (
+            <Section
+              title="Personal notes"
+              description="Things your portfolio doesn't say: what you're looking for, availability, how you work. One topic per note; add or edit them any time and save. The bot answers from these as facts."
+            >
+              <ChatbotNotes notes={draft.notes} onChange={(notes) => set({ notes })} />
+            </Section>
+          )}
 
           <Section title="Chat widget">
             <div className="space-y-2">
