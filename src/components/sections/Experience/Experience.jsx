@@ -52,6 +52,7 @@ function Experience() {
               <ExperienceCard
                 experience={item}
                 last={index === displayExperiences.length - 1}
+                timeline={displayExperiences.length > 1}
               />
             </motion.li>
           ))}
