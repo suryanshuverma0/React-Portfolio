@@ -42,6 +42,8 @@ const toPayload = (c) => ({
   lowReasoning: c.lowReasoning,
   limits: Object.fromEntries(Object.entries(c.limits).map(([k, v]) => [k, Number(v)])),
   botName: c.botName.trim(),
+  // Only sent once the backend knows the setting (older backends reject unknown fields).
+  ...(c.persona ? { persona: c.persona } : {}),
   greeting: c.greeting.trim(),
   suggestedQuestions: c.suggestedQuestions.map((q) => q.trim()).filter(Boolean),
   instructions: c.instructions.trim(),
@@ -510,6 +512,22 @@ function Chatbot() {
           </Section>
 
           <Section title="Chat widget">
+            <div className="space-y-2">
+              <AdminSelect
+                label="Voice"
+                value={draft.persona || "owner"}
+                onChange={(e) => set({ persona: e.target.value })}
+                options={[
+                  { value: "owner", label: "Speaks as me, in the first person" },
+                  { value: "assistant", label: "An assistant that talks about me" },
+                ]}
+              />
+              <p className="text-small">
+                {(draft.persona || "owner") === "owner"
+                  ? "Answers sound like you (\u201cI built\u2026\u201d). The widget still says it's an AI assistant, and the bot admits it if asked."
+                  : "Answers refer to you by first name, like a receptionist for your portfolio."}
+              </p>
+            </div>
             <div className="grid gap-4 md:grid-cols-2">
               <AdminInput label="Bot name" value={draft.botName} maxLength={60} onChange={(e) => set({ botName: e.target.value })} />
               <AdminSelect
