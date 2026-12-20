@@ -37,6 +37,7 @@ import {
   Bookmark as BookmarkIcon,
   Presentation,
   Megaphone,
+  Bot,
 } from "lucide-react";
 
 /*
@@ -82,6 +83,7 @@ export const sidebarLinks = [
       { label: "Blog", path: "/dashboard/blog", icon: Newspaper, keywords: "posts articles write" },
       { label: "Blog Analytics", path: "/dashboard/blog/analytics", icon: ChartNoAxesCombined, keywords: "readers comments" },
       { label: "Messages", path: "/dashboard/messages", icon: Mail, keywords: "contact inbox email" },
+      { label: "AI Chatbot", path: "/dashboard/chatbot", icon: Bot, keywords: "ai assistant chat bot gemini openai claude api key budget conversations" },
       { label: "Homepage sections", path: "/dashboard/sections", icon: LayoutList, keywords: "show hide enable disable reorder sections homepage order" },
       { label: "Appearance", path: "/dashboard/appearance", icon: Paintbrush, keywords: "theme colours fonts sections order hide show" },
       { label: "Resume Builder", path: "/dashboard/resume", icon: FileUser, keywords: "cv pdf ats" },

@@ -62,6 +62,7 @@ import {
   ResearchAdmin,
   ProductsAdmin,
   AdsAdmin,
+  ChatbotAdmin,
 } from "./admin/adminPages";
 import LifeGate from "./admin/life/LifeGate";
 
@@ -89,6 +90,11 @@ const LinkPasskey = lazy(() => import("./pages/LinkPasskey"));
 const CardPage = lazy(() => import("./pages/Card"));
 const ResumePublic = lazy(() => import("./pages/ResumePublic"));
 const LinkDevice = lazy(() => import("./pages/LinkDevice"));
+// Own chunk, fetched only on public pages; renders nothing while the
+// chatbot is switched off in admin → AI Chatbot.
+const ChatWidget = lazy(() => import("./components/chatbot/ChatWidget"));
+
+const CHAT_PATHS = /^\/($|projects\/|blog(\/|$))/;
 
 /*
   Every route under /dashboard shares one key, so navigating inside the
@@ -352,6 +358,7 @@ function App() {
                 <Route path="system" element={<SystemHealth />} />
                 <Route path="settings" element={<Settings />} />
                 <Route path="ads" element={<AdsAdmin />} />
+                <Route path="chatbot" element={<ChatbotAdmin />} />
                 <Route path="appearance" element={<Appearance />} />
                 <Route path="sections" element={<Appearance key="sections" initialTab="layout" />} />
                 <Route path="devices" element={<Devices />} />
@@ -363,6 +370,11 @@ function App() {
             </Routes>
           </AnimatePresence>
           </Suspense>
+          {!maintenanceMode && CHAT_PATHS.test(location.pathname) && (
+            <Suspense fallback={null}>
+              <ChatWidget />
+            </Suspense>
+          )}
         </div>
       )}
     </>
