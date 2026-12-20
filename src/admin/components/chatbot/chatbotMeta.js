@@ -6,8 +6,8 @@ export const PROVIDERS = {
     keyUrl: "https://aistudio.google.com/apikey",
     pricingUrl: "https://ai.google.dev/gemini-api/docs/pricing",
     keyPlaceholder: "AIza…",
-    models: ["gemini-3.8-flash", "gemini-3.1-flash-lite"],
-    note: "Has a free tier with small daily limits. Free-tier prompts may be used by Google to improve its models.",
+    models: ["gemini-3.5-flash-lite", "gemini-3.8-flash"],
+    note: "Has a free tier (Flash-Lite: 500 requests a day; Flash: 20). Free-tier prompts may be used by Google to improve its models.",
   },
   openai: {
     label: "OpenAI",
@@ -31,6 +31,7 @@ export const PROVIDER_KEYS = Object.keys(PROVIDERS);
 
 export const SECTIONS = {
   profile: "Profile (name, headline, about)",
+  research: "Research & publications",
   experience: "Experience",
   education: "Education",
   projects: "Projects",
