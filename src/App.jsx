@@ -10,7 +10,6 @@ import PageTransition from "./components/common/PageTransition";
 
 import ScrollToHash from "./components/common/ScrollToHash";
 
-import { useAuth } from "./contexts/AuthContext";
 // import Dashboard from "./pages/Dashboard";
 import ProtectedRoute from "./components/routes/ProtectedRoute";
 
@@ -126,8 +125,6 @@ function App() {
 
   const location = useLocation();
 
-  const { authLoading } = useAuth();
-
   usePageTracking();
 
   // Custom appearance styles the public site; the admin keeps the built-in look.
@@ -179,7 +176,9 @@ function App() {
     <>
       <InitialLoader loading={loading} />
 
-      {!loading && !authLoading && (
+      {/* Pages that need the signed-in user wait for it themselves
+          (ProtectedRoute, UserAccess); public pages never do. */}
+      {!loading && (
         <div
           className="
             min-h-screen

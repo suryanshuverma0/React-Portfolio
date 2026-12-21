@@ -6,6 +6,8 @@ import {
   ArrowLeft,
 } from "lucide-react";
 
+import SEO from "../components/common/SEO";
+
 function NotFound() {
 
   return (
@@ -29,6 +31,8 @@ function NotFound() {
           max-w-xl
         "
       >
+        <SEO title="Page not found | Suryanshu Verma" description="This page doesn't exist or has moved." noindex />
+
 
         {/* 404 */}
 

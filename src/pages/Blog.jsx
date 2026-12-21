@@ -6,6 +6,7 @@ import Navbar from "../components/layout/Navbar";
 import Footer from "../components/layout/Footer";
 import Container from "../components/ui/Container";
 import SEO from "../components/common/SEO";
+import { pagePosts } from "../lib/pageData";
 import SkeletonCard from "../components/common/SkeletonCard";
 import AdSlot from "../components/ads/AdSlot";
 
@@ -26,10 +27,10 @@ function Blog() {
   const page = Math.max(1, Number(searchParams.get("page")) || 1);
   const activeTag = searchParams.get("tag") || "";
 
-  const [posts, setPosts] = useState([]);
+  const [posts, setPosts] = useState(() => (page === 1 && !activeTag && pagePosts()) || []);
   const [pagination, setPagination] = useState(null);
   const [tags, setTags] = useState([]);
-  const [loading, setLoading] = useState(true);
+  const [loading, setLoading] = useState(posts.length === 0);
 
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: "instant" });
@@ -46,8 +47,6 @@ function Blog() {
 
     const load = async () => {
       try {
-        setLoading(true);
-
         const data = await getPublicPosts({
           page,
           limit: 9,
@@ -77,6 +76,8 @@ function Blog() {
 
     if (tag) next.set("tag", tag);
 
+    setLoading(true);
+
     setSearchParams(next);
   };
 
@@ -84,6 +85,8 @@ function Blog() {
     const next = new URLSearchParams(searchParams);
 
     next.set("page", String(nextPage));
+
+    setLoading(true);
 
     setSearchParams(next);
     window.scrollTo({ top: 0, behavior: "smooth" });
@@ -93,7 +96,7 @@ function Blog() {
     <main className="min-h-screen bg-background">
       <SEO
         title="Blog | Suryanshu Verma"
-        description="Writing on software engineering, blockchain, and building things."
+        description="Articles by Suryanshu Verma on backend engineering, databases, security, AI and blockchain, explained in plain language."
         keywords="Suryanshu Verma blog, blockchain developer blog, MERN developer blog"
         image="/og-image.png"
       />

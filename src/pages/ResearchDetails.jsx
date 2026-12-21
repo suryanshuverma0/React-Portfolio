@@ -16,7 +16,7 @@ import Footer from "../components/layout/Footer";
 
 import { useResearch } from "../hooks/useResearch";
 
-import { SITE_URL } from "../lib/site";
+import { SITE_NAME, SITE_URL } from "../lib/site";
 
 import { normalisePaper } from "../components/sections/Research/researchUtils";
 
@@ -76,7 +76,11 @@ function ResearchDetails() {
           headline: paper.title,
           abstract: paper.summary,
           url: `${SITE_URL}/research/${slug}`,
-          author: paper.authors.map((a) => ({ "@type": "Person", name: a.name })),
+          author: paper.authors.map((a) => ({
+            "@type": "Person",
+            name: a.name,
+            ...(a.name === SITE_NAME && { "@id": `${SITE_URL}/#person`, url: `${SITE_URL}/` }),
+          })),
           ...(paper.venue && { publisher: paper.venue }),
         }}
       />

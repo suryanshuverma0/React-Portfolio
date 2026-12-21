@@ -34,7 +34,9 @@ function SEO({
   const imageUrl = absoluteUrl(image);
 
   return (
-    <Helmet>
+    // Not deferred: the default waits for an animation frame, which a
+    // background tab or a crawler may never get.
+    <Helmet defer={false}>
       <title>{title}</title>
 
       <link rel="canonical" href={canonical} />

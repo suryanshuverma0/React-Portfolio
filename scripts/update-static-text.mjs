@@ -10,33 +10,11 @@
   script never fails the build.
 */
 import { readFile, writeFile } from "node:fs/promises";
-import { fileURLToPath } from "node:url";
-import { dirname, join } from "node:path";
+import { join } from "node:path";
 
-const SITE = "https://www.suryanshuverma.com.np";
-const API = process.env.STATIC_TEXT_API || "https://portfolio-backend-uy0a.onrender.com/api/v1";
-const dist = join(dirname(fileURLToPath(import.meta.url)), "..", "dist");
-
-const fetchData = async (path) => {
-  try {
-    const response = await fetch(`${API}${path}`, { signal: AbortSignal.timeout(25000) });
-    return response.ok ? (await response.json()).data : null;
-  } catch {
-    return null;
-  }
-};
+import { SITE, dist, fetchData, html, jsonForScript, line, shorten } from "./lib/content.mjs";
 
 /* ---------- text helpers ---------- */
-
-const line = (value) => String(value ?? "").replace(/\s+/g, " ").trim();
-
-const shorten = (value, max = 220) => {
-  const text = line(value);
-  return text.length <= max ? text : `${text.slice(0, max).replace(/\s+\S*$/, "")}…`;
-};
-
-const html = (value) =>
-  line(value).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 
 // Admin text must not be able to open or close a marker, or an HTML tag, in llms.txt.
 const md = (value) => line(value).replace(/[<>]/g, "");
@@ -161,8 +139,7 @@ const fillJsonLd = (text, { research, experience }) =>
         .map((j) => `${line(j.role)} at ${line(j.company)}${j.location ? ` (${line(j.location)})` : ""}, ${period(j, "long")}. ${sentence(j.description)}`)
         .join(" ");
     }
-    // "<" is escaped so admin text can never close the script tag.
-    return `${open}\n${JSON.stringify(data, null, 2).replace(/</g, "\\u003c")}\n${close}`;
+    return `${open}\n${jsonForScript(data)}\n${close}`;
   });
 
 const main = async () => {
