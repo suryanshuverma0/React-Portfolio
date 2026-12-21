@@ -10,13 +10,13 @@ export const researchContent = [
     title:
       "Design and Evaluation of a Modular Multi-Contract Blockchain Framework for Pharmaceutical Supply Chain Traceability",
 
-    status: "Accepted for oral presentation",
+    status: "Presented",
 
     venue: "ICTDsC 2026",
 
     paperId: "162",
 
-    schedule: "Scheduled for Nov 19–20, 2026",
+    schedule: "Presented Nov 19–20, 2026",
 
     authors: [
       { name: "Suryanshu Verma", self: true },

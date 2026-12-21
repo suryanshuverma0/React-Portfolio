@@ -15,7 +15,7 @@ export const faqContent = [
   {
     question: "What research has Suryanshu Verma published?",
     answer:
-      "His paper \"Design and Evaluation of a Modular Multi-Contract Blockchain Framework for Pharmaceutical Supply Chain Traceability\" (with Shreejal Bista, Suman Yadav and Subarna Shakya) was accepted for oral presentation at ICTDsC 2026, scheduled for November 19–20, 2026. It splits an Ethereum framework into three smart contracts and evaluates it on a local Hardhat network and the public Sepolia testnet.",
+      "His paper \"Design and Evaluation of a Modular Multi-Contract Blockchain Framework for Pharmaceutical Supply Chain Traceability\" (with Shreejal Bista, Suman Yadav and Subarna Shakya) was presented at ICTDsC 2026, held November 19–20, 2026. It splits an Ethereum framework into three smart contracts and evaluates it on a local Hardhat network and the public Sepolia testnet.",
   },
   {
     question: "What were the key results of the pharmaceutical blockchain research?",

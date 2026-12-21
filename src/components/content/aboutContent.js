@@ -1,7 +1,7 @@
 export const aboutContent = {
   title: "Building scalable full-stack applications with clean architecture.",
   description:
-    "I’m Suryanshu Verma, a final-year Computer Engineering student focused on full-stack development, backend engineering, and scalable web applications. Experienced with the MERN stack, REST APIs, authentication systems, and database design, I enjoy building production-oriented software with strong emphasis on clean architecture, performance, security, and real-world usability.",
+    "I’m Suryanshu Verma, a Computer Engineer focused on full-stack development, backend engineering, and scalable web applications. Experienced with the MERN stack, REST APIs, authentication systems, and database design, I enjoy building production-oriented software with strong emphasis on clean architecture, performance, security, and real-world usability.",
 
   education: [
     {
