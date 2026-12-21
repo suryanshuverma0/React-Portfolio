@@ -35,7 +35,7 @@ export const faqContent = [
   {
     question: "Where has Suryanshu Verma worked?",
     answer:
-      "He worked as a ReactJS Frontend Developer Intern at CyberArrow (Dubai, United Arab Emirates) from January to June 2025, optimising React components for performance and working on frontend architecture.",
+      "He worked as a ReactJS Frontend Developer Intern at CyberArrow (Dubai, United Arab Emirates) from February to July 2025, optimising React components for performance and working on frontend architecture.",
   },
   {
     question: "Is Suryanshu Verma available for work, and how can I contact him?",

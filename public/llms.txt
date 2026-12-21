@@ -10,11 +10,14 @@
 
 ## Research
 
+<!-- live:research:start -->
 - [Design and Evaluation of a Modular Multi-Contract Blockchain Framework for Pharmaceutical Supply Chain Traceability](https://www.suryanshuverma.com.np/#research): Presented at ICTDsC 2026, Paper ID 162. Authors: Suryanshu Verma, Shreejal Bista, Suman Yadav, Subarna Shakya. Splits an Ethereum framework into three smart contracts (UserRegistry, BatchRegistry, ProductRegistry) and stores only integrity-sensitive fields on-chain. Results — Sepolia testnet: 50/50 benchmarked transactions confirmed, 7.03–24.57 s confirmation; local Hardhat: under 4 ms mean latency per core operation, 179.08 tx/s at 2,000 batches, 8/8 security validation tests passed.
+<!-- live:research:end -->
 - [PharmaTrace implementation](https://github.com/suryanshuverma0/PharmaTrace): Source code behind the paper.
 
 ## Projects
 
+<!-- live:projects:start -->
 - [Detection of Counterfeit Pharmaceutical Products Using Blockchain](https://www.suryanshuverma.com.np/projects/pharmaceutical-supply-chain-blockchain): Ethereum supply-chain platform with batch registration, shipment tracking, QR-based product verification and role-based access for manufacturers, distributors, pharmacists, admins and consumers.
 - [Deep Learning Pneumonia Detection System](https://www.suryanshuverma.com.np/projects/pneumonia-detection-system)
 - [Multi Election Voting System](https://www.suryanshuverma.com.np/projects/multi-election-voting-system)
@@ -23,22 +26,29 @@
 - [NoteMania](https://www.suryanshuverma.com.np/projects/note-mania)
 - [Library Management System](https://www.suryanshuverma.com.np/projects/library-management-system)
 - [Instant Domain Checker](https://www.suryanshuverma.com.np/projects/instant-domain-checker)
+<!-- live:projects:end -->
 
 ## Experience
 
-- ReactJS Frontend Developer Intern, CyberArrow — Dubai, United Arab Emirates (January 2025 – June 2025). Optimised React components for performance; frontend architecture and production workflows.
+<!-- live:experience:start -->
+- ReactJS Frontend Developer Intern, CyberArrow — Dubai, United Arab Emirates (February 2025 – July 2025). Optimised React components for performance; frontend architecture and production workflows.
+<!-- live:experience:end -->
 
 ## Education
 
+<!-- live:education:start -->
 - Bachelor in Computer Engineering — Advanced College of Engineering and Management
 - Higher Secondary Education (+2 Computer Science) — Khwopa Secondary School
+<!-- live:education:end -->
 
 ## Skills
 
+<!-- live:skills:start -->
 - Blockchain: Solidity, Ethereum, Hardhat, Ethers.js, MetaMask, Sepolia
 - Backend: Node.js, Express.js, REST APIs, JWT, MongoDB, MySQL, Redis
 - Frontend: React.js, Next.js, React Native, Tailwind CSS
 - Languages: JavaScript, TypeScript, Python, C++, SQL
+<!-- live:skills:end -->
 
 ## Writing
 

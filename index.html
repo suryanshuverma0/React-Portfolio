@@ -302,7 +302,7 @@
               {
                 "@type": "Question",
                 "name": "Where has Suryanshu Verma worked?",
-                "acceptedAnswer": { "@type": "Answer", "text": "He worked as a ReactJS Frontend Developer Intern at CyberArrow (Dubai, United Arab Emirates) from January to June 2025, optimising React components for performance and working on frontend architecture." }
+                "acceptedAnswer": { "@type": "Answer", "text": "He worked as a ReactJS Frontend Developer Intern at CyberArrow (Dubai, United Arab Emirates) from February to July 2025, optimising React components for performance and working on frontend architecture." }
               },
               {
                 "@type": "Question",
@@ -321,7 +321,9 @@
       <!--
         Replaced by React on mount. Real, visible content (not hidden text):
         it's what crawlers without JavaScript index, and what anyone with
-        JavaScript off reads.
+        JavaScript off reads. Text between "live" markers is refreshed from
+        the API after each build (scripts/update-static-text.mjs); what's
+        here is the fallback.
       -->
       <main class="prerender">
         <header class="prerender-hero">
@@ -342,6 +344,7 @@
 
           <section id="research">
             <h2>Research</h2>
+            <!-- live:research:start -->
             <article>
               <h3>Design and Evaluation of a Modular Multi-Contract Blockchain Framework for Pharmaceutical Supply Chain Traceability</h3>
               <p><strong>Presented at ICTDsC 2026</strong> (Paper ID 162, November 19–20, 2026). Authors: Suryanshu Verma, Shreejal Bista, Suman Yadav, Subarna Shakya.</p>
@@ -352,20 +355,36 @@
               </ul>
               <p>Implementation: <a href="https://github.com/suryanshuverma0/PharmaTrace">PharmaTrace on GitHub</a>.</p>
             </article>
+            <!-- live:research:end -->
           </section>
 
           <section id="about">
             <h2>About</h2>
+            <!-- live:about:start -->
             <p>Suryanshu Verma is a computer engineer from Nepal focused on blockchain systems, backend engineering and full-stack MERN development, with an emphasis on clean architecture, performance, security and real-world usability. He studied a Bachelor in Computer Engineering at Advanced College of Engineering and Management, after higher secondary education in Computer Science at Khwopa Secondary School.</p>
+            <!-- live:about:end -->
           </section>
 
           <section id="experience">
             <h2>Experience</h2>
-            <p><strong>ReactJS Frontend Developer Intern</strong>, CyberArrow — Dubai, United Arab Emirates (Jan 2025 – Jun 2025). Optimized ReactJS components for application performance and worked on frontend architecture and production-oriented workflows.</p>
+            <!-- live:experience:start -->
+            <p><strong>ReactJS Frontend Developer Intern</strong>, CyberArrow — Dubai, United Arab Emirates (Feb 2025 – Jul 2025). Optimized ReactJS components for application performance and worked on frontend architecture and production-oriented workflows.</p>
+            <!-- live:experience:end -->
+          </section>
+
+          <section id="education">
+            <h2>Education</h2>
+            <!-- live:education:start -->
+            <ul>
+              <li>Bachelor in Computer Engineering, Advanced College of Engineering and Management</li>
+              <li>Higher Secondary Education (+2 Computer Science), Khwopa Secondary School</li>
+            </ul>
+            <!-- live:education:end -->
           </section>
 
           <section id="projects">
             <h2>Selected projects</h2>
+            <!-- live:projects:start -->
             <ul>
               <li><a href="/projects/pharmaceutical-supply-chain-blockchain">Detection of Counterfeit Pharmaceutical Products Using Blockchain</a> — Ethereum supply-chain platform with batch registration, shipment tracking and QR verification.</li>
               <li><a href="/projects/pneumonia-detection-system">Deep Learning Pneumonia Detection System</a></li>
@@ -376,11 +395,14 @@
               <li><a href="/projects/library-management-system">Library Management System</a></li>
               <li><a href="/projects/instant-domain-checker">Instant Domain Checker</a></li>
             </ul>
+            <!-- live:projects:end -->
           </section>
 
           <section id="skills">
             <h2>Skills</h2>
+            <!-- live:skills:start -->
             <p>Solidity, Ethereum, Hardhat, Ethers.js, MetaMask, Node.js, Express.js, REST APIs, JWT, MongoDB, MySQL, Redis, React.js, Next.js, React Native, Tailwind CSS, JavaScript, TypeScript, Python, C++.</p>
+            <!-- live:skills:end -->
           </section>
 
           <section id="faq">

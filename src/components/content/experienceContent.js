@@ -4,9 +4,9 @@ export const experienceContent = [
 
     company: "CyberArrow",
 
-    startDate: "Jan 2025",
+    startDate: "Feb 2025",
 
-    endDate: "Jun 2025",
+    endDate: "Jul 2025",
 
     location: "Dubai, United Arab Emirates",
 
