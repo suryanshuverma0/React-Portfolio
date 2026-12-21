@@ -26,9 +26,9 @@ function InitialLoader({ loading }) {
         >
           <div className="flex flex-col items-center">
             {/* NAME */}
-            <h1 aria-label={LINES.join(" ")} className="text-center">
+            <p aria-hidden="true" className="text-center">
               {LINES.map((line) => (
-                <span key={line} aria-hidden="true" className="block overflow-hidden pb-[0.06em]">
+                <span key={line} className="block overflow-hidden pb-[0.06em]">
                   <span className="inline-flex">
                     {line.split("").map((char) => {
                       const i = letterIndex++;
@@ -48,7 +48,7 @@ function InitialLoader({ loading }) {
                   </span>
                 </span>
               ))}
-            </h1>
+            </p>
           </div>
         </motion.div>
       )}

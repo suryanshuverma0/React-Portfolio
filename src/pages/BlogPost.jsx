@@ -5,10 +5,12 @@ import { ArrowLeft, Clock } from "lucide-react";
 import Footer from "../components/layout/Footer";
 import Container from "../components/ui/Container";
 import SEO from "../components/common/SEO";
-import { SITE_URL, absoluteUrl } from "../lib/site";
+import { SITE_NAME, SITE_URL, absoluteUrl } from "../lib/site";
 import MarkdownRenderer from "../components/blog/MarkdownRenderer";
 import CommentSection from "../components/blog/CommentSection";
 import NotFound from "./NotFound";
+import LoadFailed from "../components/common/LoadFailed";
+import { pageItem } from "../lib/pageData";
 import AdSlot from "../components/ads/AdSlot";
 
 import { getPublicPostBySlug } from "../services/public.blog.service";
@@ -26,8 +28,8 @@ const formatDate = (date) =>
 function BlogPost() {
   const { slug } = useParams();
 
-  const [post, setPost] = useState(null);
-  const [checked, setChecked] = useState(false);
+  const [post, setPost] = useState(() => pageItem("post", slug));
+  const [failed, setFailed] = useState(null);
   const [author, setAuthor] = useState(null);
 
   useEffect(() => {
@@ -44,8 +46,7 @@ function BlogPost() {
         if (!cancelled) setPost(data);
       } catch (error) {
         console.error("Failed to load post", error);
-      } finally {
-        if (!cancelled) setChecked(true);
+        if (!cancelled) setFailed(error.response?.status === 404 ? "missing" : "error");
       }
     };
 
@@ -62,11 +63,9 @@ function BlogPost() {
       .catch(() => setAuthor(null));
   }, []);
 
-  if (!post) {
-    if (!checked) return null;
+  if (failed === "missing") return <NotFound />;
 
-    return <NotFound />;
-  }
+  if (!post) return failed ? <LoadFailed /> : null;
 
   // Titles pasted from Markdown sometimes keep a leading "# ".
   const title = String(post.title || "").replace(/^#+\s*/, "");
@@ -89,8 +88,8 @@ function BlogPost() {
           dateModified: post.updatedAt || post.publishedAt,
           keywords: (post.tags || []).join(", "),
           mainEntityOfPage: `${SITE_URL}/blog/${post.slug}`,
-          author: { "@id": `${SITE_URL}/#person` },
-          publisher: { "@id": `${SITE_URL}/#person` },
+          author: { "@type": "Person", "@id": `${SITE_URL}/#person`, name: SITE_NAME, url: `${SITE_URL}/` },
+          publisher: { "@type": "Person", "@id": `${SITE_URL}/#person`, name: SITE_NAME, url: `${SITE_URL}/` },
         }}
       />
 

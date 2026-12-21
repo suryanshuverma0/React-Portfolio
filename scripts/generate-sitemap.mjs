@@ -11,6 +11,8 @@ import { readFile, writeFile } from "node:fs/promises";
 import { fileURLToPath } from "node:url";
 import { dirname, join } from "node:path";
 
+import { researchContent } from "../src/components/content/researchContent.js";
+
 const SITE = "https://www.suryanshuverma.com.np";
 const API = "https://portfolio-backend-uy0a.onrender.com/api/v1";
 
@@ -32,10 +34,8 @@ const escapeXml = (value) =>
   value.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 
 const main = async () => {
-  const today = day(new Date());
-
   const urls = new Map();
-  const add = (path, { lastmod = today, changefreq = "monthly", priority = "0.6" } = {}) => {
+  const add = (path, { lastmod, changefreq = "monthly", priority = "0.6" } = {}) => {
     urls.set(path, { lastmod, changefreq, priority });
   };
 
@@ -53,32 +53,43 @@ const main = async () => {
     // Content file moved — API projects below still apply.
   }
 
-  const [projects, posts, products] = await Promise.all([
+  const [projects, posts, products, research] = await Promise.all([
     fetchJson("/projects/public"),
     fetchJson("/blog/public?limit=100"),
     fetchJson("/products/public"),
+    fetchJson("/research/public"),
   ]);
 
   for (const project of projects?.data || []) {
-    if (project.slug) add(`/projects/${project.slug}`, { lastmod: day(project.updatedAt) || today, priority: "0.7" });
+    if (project.slug) add(`/projects/${project.slug}`, { lastmod: day(project.updatedAt), priority: "0.7" });
   }
 
   for (const post of posts?.data || []) {
     if (post.slug) {
       add(`/blog/${post.slug}`, {
-        lastmod: day(post.updatedAt || post.publishedAt) || today,
+        lastmod: day(post.updatedAt || post.publishedAt),
         changefreq: "yearly",
         priority: "0.7",
       });
     }
   }
 
+  // The paper's page exists even when the API lists none (built-in copy).
+  const papers = research?.data?.length ? research.data : researchContent;
+  for (const paper of papers) {
+    add(`/research/${paper.slug || paper.id}`, { lastmod: day(paper.updatedAt), priority: "0.9" });
+  }
+
+  // Only real changes move lastmod: Google ignores dates that always say "today".
+  const newest = (items) => (items || []).map((item) => day(item.updatedAt)).filter(Boolean).sort().pop();
+  add("/blog", { lastmod: newest(posts?.data), changefreq: "weekly", priority: "0.8" });
+  add("/", { lastmod: newest([...(posts?.data || []), ...(projects?.data || [])]), changefreq: "weekly", priority: "1.0" });
+
   const body = [...urls]
     .map(
       ([path, meta]) => `  <url>
     <loc>${escapeXml(SITE + path)}</loc>
-    <lastmod>${meta.lastmod}</lastmod>
-    <changefreq>${meta.changefreq}</changefreq>
+${meta.lastmod ? `    <lastmod>${meta.lastmod}</lastmod>\n` : ""}    <changefreq>${meta.changefreq}</changefreq>
     <priority>${meta.priority}</priority>
   </url>`,
     )

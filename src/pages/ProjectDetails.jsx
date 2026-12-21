@@ -29,9 +29,13 @@ import { getPublicProjectBySlug } from "../services/public.projects.service";
 import SEO
 from "../components/common/SEO";
 
-import { SITE_URL, absoluteUrl } from "../lib/site";
+import { SITE_NAME, SITE_URL, absoluteUrl } from "../lib/site";
 
 import NotFound from "./NotFound";
+
+import LoadFailed from "../components/common/LoadFailed";
+
+import { pageItem } from "../lib/pageData";
 
 import AdSlot from "../components/ads/AdSlot";
 function ProjectDetails() {
@@ -39,12 +43,11 @@ function ProjectDetails() {
   const { slug } =
     useParams();
 
-  const staticProject = projectsContent.find(
-    (item) => item.slug === slug
-  );
+  const staticProject =
+    pageItem("project", slug) || projectsContent.find((item) => item.slug === slug);
 
   const [project, setProject] = useState(staticProject);
-  const [checked, setChecked] = useState(Boolean(staticProject));
+  const [failed, setFailed] = useState(null);
 
 /* ========================================
    SCROLL TO TOP
@@ -68,8 +71,7 @@ useEffect(() => {
       if (!cancelled) setProject(data);
     } catch (error) {
       console.error("Failed to load project", error);
-    } finally {
-      if (!cancelled) setChecked(true);
+      if (!cancelled) setFailed(error.response?.status === 404 ? "missing" : "error");
     }
   };
 
@@ -86,12 +88,9 @@ useEffect(() => {
   ========================================= */
 
 if (!project) {
+  if (!failed) return null;
 
-  if (!checked) {
-    return null;
-  }
-
-  return <NotFound />;
+  return failed === "missing" ? <NotFound /> : <LoadFailed />;
 }
 
 
@@ -107,7 +106,7 @@ if (!project) {
 
       <SEO
         title={`${project.title} | Suryanshu Verma`}
-        description={project.description}
+        description={String(project.description || "").slice(0, 160)}
         keywords={[project.title, ...(project.technologies || [])].join(", ")}
         image={project.thumbnail}
         type="article"
@@ -121,7 +120,7 @@ if (!project) {
           ...(project.githubUrl && { codeRepository: project.githubUrl }),
           programmingLanguage: project.technologies || [],
           keywords: (project.technologies || []).join(", "),
-          author: { "@id": `${SITE_URL}/#person` },
+          author: { "@type": "Person", "@id": `${SITE_URL}/#person`, name: SITE_NAME, url: `${SITE_URL}/` },
         }}
       />
 

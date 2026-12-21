@@ -69,9 +69,9 @@ const UNNUMBERED = new Set(["marquee"]);
 
 // Kept in step with the static <head> in index.html.
 const DEFAULT_TITLE =
-  "Suryanshu Verma — Blockchain Engineer, Researcher & Full-Stack Developer";
+  "Suryanshu Verma | Full-Stack & Blockchain Developer in Nepal";
 const DEFAULT_DESCRIPTION =
-  "Suryanshu Verma is a computer engineer from Nepal building verifiable blockchain systems and production-grade backends. His pharmaceutical supply-chain blockchain paper was presented at ICTDsC 2026.";
+  "Suryanshu Verma is a computer engineer from Nepal building full-stack web apps, secure backends and blockchain systems. See projects, research and articles.";
 const DEFAULT_KEYWORDS =
   "Suryanshu Verma, blockchain developer Nepal, MERN developer Nepal, web3 developer, backend engineer, computer engineer Nepal, portfolio, smart contract developer";
 
