@@ -19,6 +19,7 @@ import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
+import { createServer } from "vite";
 
 import { researchContent } from "../src/components/content/researchContent.js";
 import { SITE, dist, fetchData, html, jsonForScript, line, shorten } from "./lib/content.mjs";
@@ -88,9 +89,8 @@ const makePage = (shell, page) => {
     /<div id="root"><\/div>/,
     `<div id="root">
       <main class="prerender"><div class="prerender-body">
-<nav aria-label="Primary"><a href="/">${NAME}</a> · <a href="/#projects">Projects</a> · <a href="/#research">Research</a> · <a href="/blog">Blog</a> · <a href="/#contact">Contact</a></nav>
-<h1>${html(page.heading)}</h1>
-${page.body}
+<nav aria-label="Primary"><a href="/">${NAME}</a> · <a href="/#projects">Projects</a> · <a href="/#research">Research</a> · <a href="/blog">Blog</a> · <a href="/#contact">Contact</a> · <a href="/privacy">Privacy</a></nav>
+${page.heading ? `<h1>${html(page.heading)}</h1>\n` : ""}${page.body}
       </div></main>
     </div>${page.data ? `\n    <script id="page-data" type="application/json">${JSON.stringify(page.data).replace(/</g, "\\u003c")}</script>` : ""}`,
     "root",
@@ -208,7 +208,30 @@ const paper = (p) => {
   };
 };
 
+// The policy's own text (with its h1), so the page can't drift from the site.
+const privacy = async () => {
+  const vite = await createServer({ server: { middlewareMode: true, hmr: false, ws: false }, appType: "custom", logLevel: "error", optimizeDeps: { noDiscovery: true, include: [] } });
+  try {
+    const { default: PrivacyPolicy } = await vite.ssrLoadModule("/src/components/content/PrivacyPolicy.jsx");
+    return {
+      path: "/privacy",
+      title: `Privacy Policy | ${NAME}`,
+      description: "How suryanshuverma.com.np collects and uses data, including analytics, cookies and Google AdSense advertising.",
+      body: renderToStaticMarkup(createElement(PrivacyPolicy)).replace(/ class="[^"]*"/g, ""),
+    };
+  } finally {
+    await vite.close();
+  }
+};
+
 /* ---------- build steps ---------- */
+
+// A real file, so Google's ads.txt check never waits on a sleeping API.
+// Without it (API down at build time) vercel.json still proxies /ads.txt.
+const writeAdsTxt = async () => {
+  const id = (await fetchData("/ads/public"))?.publisherId?.replace(/^ca-/, "");
+  if (/^pub-\d{16}$/.test(id || "")) await writeFile(join(dist, "ads.txt"), `google.com, ${id}, DIRECT, f08c47fec0942fa0\n`);
+};
 
 // The theme script in index.html only runs if vercel.json allows its hash.
 const checkInlineScript = async (home) => {
@@ -238,6 +261,7 @@ const writePages = async (shell) => {
   ]);
 
   const pages = [
+    await privacy(),
     ...(list.length ? [blogIndex(list)] : []),
     ...posts.map(blogPost),
     ...(projects || []).map(project),
@@ -276,6 +300,7 @@ const shell = makeShell(home);
 await writeFile(join(dist, "spa.html"), shell);
 
 try {
+  await writeAdsTxt();
   await finishHome(home, await writePages(shell));
 } catch (error) {
   console.warn("prerender skipped:", error.message);

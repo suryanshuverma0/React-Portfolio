@@ -60,7 +60,8 @@ const htmlSections = ({ profile, research, experience, education, projects, skil
 <p><strong>${html(paperStatus(p))}</strong>${paperFacts(p) ? ` (${html(paperFacts(p))})` : ""}. Authors: ${html(authorsOf(p))}.</p>
 <p>${html(p.summary)}</p>${
           paperResults(p).length ? `\n<ul>\n${paperResults(p).map((r) => `<li>${html(r)}</li>`).join("\n")}\n</ul>` : ""
-        }${p.githubUrl ? `\n<p><a href="${html(p.githubUrl)}">Source code</a></p>` : ""}
+        }
+<p><a href="/research/${html(p.slug || p.id)}">Read the paper's summary, method and results</a></p>${p.githubUrl ? `\n<p><a href="${html(p.githubUrl)}">Source code</a></p>` : ""}
 </article>`,
       )
       .join("\n"),
