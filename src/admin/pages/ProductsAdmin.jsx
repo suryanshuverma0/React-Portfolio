@@ -1,8 +1,9 @@
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { Reorder, useDragControls } from "framer-motion";
 import { toast } from "react-toastify";
 import { Package, Plus, Pencil, Trash2, Eye, EyeOff, GripVertical, Star, ArrowLeft, Save, Loader2, Wand2, Link2, X, Globe, Smartphone } from "lucide-react";
 
+import { useProducts, notifyProductsChanged } from "../../hooks/useProducts";
 import api from "../../lib/axios";
 import ProductCard from "../../components/sections/Products/ProductCard";
 import TechnologyInput from "../components/form/TechnologyInput";
@@ -65,12 +66,14 @@ function Editor({ initial, onClose, onSaved }) {
     const slug = slugify(p.slug || p.name);
     const body = Object.fromEntries(Object.keys(EMPTY).map((k) => [k, p[k] ?? EMPTY[k]]));
     body.slug = slug;
+    // Editing unrelated details must not undo a visibility change in another tab.
+    if (p._id && p.isVisible === initial.isVisible) delete body.isVisible;
     body.stats = (body.stats || []).filter((s) => s.label && s.value);
     body.screenshots = (body.screenshots || []).filter(Boolean);
     setSaving(true);
     try {
       const saved = p._id ? data(await api.put(`/products/${p._id}`, body)) : data(await api.post("/products", body));
-      toast.success("Product saved — it's on your portfolio");
+      toast.success(saved.isVisible ? "Product saved and visible" : "Product saved as hidden");
       onSaved(saved);
     } catch (e) {
       const err = e.response?.data?.errors?.[0];
@@ -226,7 +229,7 @@ function Editor({ initial, onClose, onSaved }) {
   );
 }
 
-function Row({ product, onEdit, onToggle, onDelete }) {
+function Row({ product, saving, onEdit, onToggle, onDelete }) {
   const controls = useDragControls();
   return (
     <Reorder.Item value={product} dragListener={false} dragControls={controls} className="list-none" whileDrag={{ scale: 1.01, zIndex: 10 }}>
@@ -243,13 +246,13 @@ function Row({ product, onEdit, onToggle, onDelete }) {
           </p>
           <p className="truncate text-xs text-muted">{product.tagline || product.url}</p>
         </div>
-        <button type="button" onClick={onToggle} className="rounded-lg p-2 text-muted hover:bg-surface hover:text-primary" aria-label={product.isVisible ? "Hide" : "Show"}>
-          {product.isVisible ? <Eye size={16} /> : <EyeOff size={16} />}
+        <button type="button" disabled={saving} aria-busy={saving} onClick={onToggle} className="rounded-lg p-2 text-muted hover:bg-surface hover:text-primary" aria-label={product.isVisible ? "Hide" : "Show"}>
+          {saving ? <Loader2 size={16} className="animate-spin" /> : product.isVisible ? <Eye size={16} /> : <EyeOff size={16} />}
         </button>
-        <button type="button" onClick={onEdit} className="rounded-lg p-2 text-muted hover:bg-surface hover:text-primary" aria-label="Edit">
+        <button type="button" disabled={saving} onClick={onEdit} className="rounded-lg p-2 text-muted hover:bg-surface hover:text-primary" aria-label="Edit">
           <Pencil size={16} />
         </button>
-        <button type="button" onClick={onDelete} className="rounded-lg p-2 text-muted hover:bg-surface hover:text-red-500" aria-label="Delete">
+        <button type="button" disabled={saving} onClick={onDelete} className="rounded-lg p-2 text-muted hover:bg-surface hover:text-red-500" aria-label="Delete">
           <Trash2 size={16} />
         </button>
       </div>
@@ -257,18 +260,20 @@ function Row({ product, onEdit, onToggle, onDelete }) {
   );
 }
 
+const loadError = () => toast.error("Couldn't load products");
+
 function ProductsAdmin() {
-  const [products, setProducts] = useState(null);
+  const { products, setProducts, reload, cancelLoad } = useProducts({ admin: true, onError: loadError });
+  const [savingIds, setSavingIds] = useState([]);
   const [editing, setEditing] = useState(null);
   const [url, setUrl] = useState("");
   const [fetching, setFetching] = useState(false);
   const [toDelete, setToDelete] = useState(null);
 
-  const load = () => api.get("/products").then((r) => setProducts(data(r))).catch(() => toast.error("Couldn't load products"));
-
-  useEffect(() => {
-    load();
-  }, []);
+  const refreshAfterSave = () => {
+    notifyProductsChanged();
+    reload();
+  };
 
   const quickAdd = async (e) => {
     e.preventDefault();
@@ -290,18 +295,31 @@ function ProductsAdmin() {
 
   const reorder = (next) => {
     setProducts(next);
-    api.put("/products/reorder", { ids: next.map((p) => p._id) }).catch(() => toast.error("Couldn't save the order"));
+    api.put("/products/reorder", { ids: next.map((p) => p._id) }).then(notifyProductsChanged).catch(() => toast.error("Couldn't save the order"));
   };
 
   const toggle = async (product) => {
-    setProducts((list) => list.map((p) => (p._id === product._id ? { ...p, isVisible: !p.isVisible } : p)));
-    await api.put(`/products/${product._id}`, { isVisible: !product.isVisible }).catch(() => load());
+    const id = product._id;
+    if (savingIds.includes(id)) return;
+    setSavingIds((ids) => [...ids, id]);
+    try {
+      const saved = data(await api.put(`/products/${id}`, { isVisible: !product.isVisible }));
+      cancelLoad();
+      setProducts((list) => list.map((p) => (p._id === id ? saved : p)));
+      notifyProductsChanged();
+      toast.success(saved.isVisible ? "Product shown" : "Product hidden");
+    } catch {
+      toast.error("Couldn't confirm visibility. Refreshing products.");
+      reload();
+    } finally {
+      setSavingIds((ids) => ids.filter((value) => value !== id));
+    }
   };
 
   if (editing) {
     return (
       <div className="mx-auto w-full max-w-7xl">
-        <Editor initial={editing} onClose={() => setEditing(null)} onSaved={() => { setEditing(null); load(); }} />
+        <Editor initial={editing} onClose={() => setEditing(null)} onSaved={() => { setEditing(null); refreshAfterSave(); }} />
       </div>
     );
   }
@@ -333,7 +351,7 @@ function ProductsAdmin() {
       ) : products.length ? (
         <Reorder.Group axis="y" values={products} onReorder={reorder} className="space-y-2.5">
           {products.map((product) => (
-            <Row key={product._id} product={product} onEdit={() => setEditing({ ...EMPTY, ...product, links: { ...EMPTY.links, ...(product.links || {}) } })} onToggle={() => toggle(product)} onDelete={() => setToDelete(product)} />
+            <Row saving={savingIds.includes(product._id)} key={product._id} product={product} onEdit={() => setEditing({ ...EMPTY, ...product, links: { ...EMPTY.links, ...(product.links || {}) } })} onToggle={() => toggle(product)} onDelete={() => setToDelete(product)} />
           ))}
         </Reorder.Group>
       ) : (
@@ -346,9 +364,9 @@ function ProductsAdmin() {
         message={`“${toDelete?.name || ""}” will be removed from your portfolio.`}
         confirmText="Delete"
         onConfirm={async () => {
-          await api.delete(`/products/${toDelete._id}`).catch(() => toast.error("Couldn't delete"));
+          await api.delete(`/products/${toDelete._id}`).then(notifyProductsChanged).catch(() => toast.error("Couldn't delete"));
           setToDelete(null);
-          load();
+          reload();
         }}
         onCancel={() => setToDelete(null)}
       />

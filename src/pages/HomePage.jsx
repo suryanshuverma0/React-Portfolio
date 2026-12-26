@@ -81,7 +81,8 @@ function HomePage() {
   const { sections, effects } = useAppearance();
 
   // Products only takes a slot (and a number) once there is one to show.
-  const hasProducts = useProducts().length > 0;
+  const { products } = useProducts();
+  const hasProducts = products.length > 0;
 
   // Visible sections in order, each with its heading number (01, 02…).
   const visibleSections = sections
@@ -137,7 +138,7 @@ function HomePage() {
 
           return (
             <SectionIndexContext.Provider key={id} value={index}>
-              <Section />
+              {id === "products" ? <Products products={products} /> : <Section />}
             </SectionIndexContext.Provider>
           );
         })}

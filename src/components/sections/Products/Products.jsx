@@ -1,7 +1,6 @@
 import Container from "../../ui/Container";
 import SectionTitle from "../../ui/SectionTitle";
 import ProductCard from "./ProductCard";
-import { useProducts } from "../../../hooks/useProducts";
 
 /* ========================================
    PRODUCTS — live things you've shipped
@@ -10,9 +9,7 @@ import { useProducts } from "../../../hooks/useProducts";
    at least one.
 ========================================= */
 
-function Products() {
-  const products = useProducts();
-
+function Products({ products }) {
   if (!products.length) return null;
 
   return (
